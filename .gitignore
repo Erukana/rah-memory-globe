@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-offline/
+dist-keepsake/
+.DS_Store
+*.local
+*.log
+coverage/
+.vite/
+rah-memory-globe-offline.zip

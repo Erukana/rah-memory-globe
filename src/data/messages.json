@@ -1,0 +1,20 @@
+[
+  {
+    "id": "message-01",
+    "contributor": "Your RAH Family",
+    "role": "Placeholder message",
+    "message": "Replace this card with an authorized note from a student staff member, graduate coordinator, or colleague."
+  },
+  {
+    "id": "message-02",
+    "contributor": "A Future Contributor",
+    "role": "Placeholder message",
+    "message": "This layout supports a written letter, photograph, audio recording, or video message without requiring a database."
+  },
+  {
+    "id": "message-03",
+    "contributor": "The RAH Team",
+    "role": "Placeholder message",
+    "message": "Only add real names and testimonials after each contributor has approved their inclusion."
+  }
+]

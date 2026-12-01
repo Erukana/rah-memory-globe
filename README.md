@@ -11,7 +11,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open the local address printed by Vite and choose **Explore Your World** on the welcome screen. The globe displays one semester at a time. Drag to turn it, scroll or pinch to zoom, and select a tile to see the photo with its event title and semester. With a keyboard, Tab to **Open first memory**, then use **Previous** and **Next** in the event panel. If 3D is unavailable, a 2D fallback opens automatically. Use **Pause motion** to stop ambient motion.
+Open the local address printed by Vite and choose **Explore Your World** on the welcome screen. The globe displays one semester at a time. Drag to turn it, scroll or pinch to zoom, and select a tile to see the photo with its event title, semester, and date. With a keyboard, Tab to **Open first memory**, then use **Previous** and **Next** in the event panel. If 3D is unavailable, a 2D fallback opens automatically. Use **Pause motion** to stop ambient motion.
 
 ## Edit the memories
 
@@ -23,7 +23,7 @@ Open the local address printed by Vite and choose **Explore Your World** on the 
 | Videos and captions kept on USB | `public/usb-only/` |
 
 1. Copy an approved photo to `public/memories/<semester>/`. Use WebP, JPEG, PNG, or AVIF. Choose a crop that keeps important faces away from the edges. The Pages build creates compressed WebP copies at up to 1,200 pixels on the long edge. The USB editions keep your original image files.
-2. Add one entry per event in `memories.json`. Give it a unique `id`, the event `title`, and a `semester` from `config.json`. An optional `date` in `YYYY-MM-DD` format preserves the exact date in the source.
+2. Add one entry per event in `memories.json`. Give it a unique `id`, the event `title`, a `semester` from `config.json`, and a `date` in `YYYY-MM-DD` format.
 3. Use `placeholders/photo-pending.svg` until the photo is ready. Then set `image` to a path such as `memories/fall-2023/approved-photo.webp` and describe the photo in `imageAlt`. Paths start inside `public` and use forward slashes.
 4. **Take a Journey** follows the events in the current semester in file order. To tour only selected events in a semester, set `featured` to `true` on those entries.
 5. Keep one record with `"tribute": true` for **One Last Memory**. The tribute tile is available in each semester that has events. Only this tile accepts optional `audio`, `video`, `captions`, and `transcript`. For an approved web clip, provide its actual `videoDurationSeconds` (up to 30 seconds). Keep longer videos and their captions in `public/usb-only/`, which Git ignores, and build the USB edition locally.

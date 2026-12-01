@@ -15,7 +15,7 @@ async function explore() {
   await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Welcome' })).not.toBeInTheDocument(), { timeout: 3000 })
 }
 
-test('semester filtering opens a photo with only its event title and semester', async () => {
+test('semester filtering opens a photo with its event title, semester, and date', async () => {
   await explore()
   expect(screen.getByText(/3D globe is unavailable/)).toBeInTheDocument()
   expect(screen.queryByRole('button', { name: /^Gallery$/ })).not.toBeInTheDocument()
@@ -31,9 +31,10 @@ test('semester filtering opens a photo with only its event title and semester', 
   const panel = screen.getByRole('dialog', { name: firstEvent })
   expect(within(panel).getByRole('heading', { name: firstEvent })).toBeInTheDocument()
   expect(within(panel).getByText('Fall 2023', { exact: true })).toBeInTheDocument()
+  expect(within(panel).getByText('September 7, 2023')).toHaveAttribute('datetime', '2023-09-07')
   expect(within(panel).getAllByRole('img')).toHaveLength(1)
   expect(within(panel).getByRole('img')).toHaveAttribute('src', expect.stringContaining('photo-pending.svg'))
-  expect(panel.querySelector('.memory-copy')?.textContent).toBe(`${firstEvent}Fall 2023`)
+  expect(panel.querySelector('.memory-copy')?.textContent).toBe(`${firstEvent}Fall 2023September 7, 2023`)
   expect(panel.querySelector('audio, video, blockquote')).toBeNull()
   expect(within(panel).getByRole('button', { name: /^Next$/ })).toBeInTheDocument()
   fireEvent.click(within(panel).getByRole('button', { name: 'Close memory' }))
@@ -48,6 +49,7 @@ test('the guided journey can be paused, advanced and exited in the fallback', as
   expect(screen.getByRole('button', { name: 'Resume tour' })).toBeInTheDocument()
   fireEvent.click(screen.getByRole('button', { name: 'Skip to next memory' }))
   expect(screen.getByRole('dialog', { name: 'RAH Kickoff Weekend: Ice Cream Social' })).toBeInTheDocument()
+  expect(within(screen.getByRole('dialog', { name: 'RAH Kickoff Weekend: Ice Cream Social' })).getByText('September 8, 2023')).toBeInTheDocument()
   fireEvent.click(screen.getByRole('button', { name: 'Exit tour' }))
   await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
 })

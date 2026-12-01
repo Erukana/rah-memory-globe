@@ -3,6 +3,7 @@ import { X } from 'lucide-react'
 import type { ReactNode } from 'react'
 import type { Memory } from '../types/memory'
 import { assetUrl } from '../utils/globe'
+import { EventDate } from './EventDate'
 import { ExperienceDialog } from './ExperienceDialog'
 
 interface MemoryPanelProps {
@@ -25,6 +26,7 @@ export function MemoryPanel({ memory, onClose, onPrevious, onNext, tourControls 
           <div className="memory-copy">
             <h2>{memory.title}</h2>
             <p className="eyebrow">{memory.semester}</p>
+            <EventDate date={memory.date} />
           </div>
           {tourControls ?? <div className="panel-nav">
             <button type="button" onClick={onPrevious}>Previous</button>

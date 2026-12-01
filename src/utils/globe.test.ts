@@ -1,6 +1,5 @@
 import memories from '../data/memories.json'
 import config from '../data/config.json'
-import messages from '../data/messages.json'
 import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fibonacciSphere, filterMemories } from './globe'
@@ -24,28 +23,24 @@ describe('memory content', () => {
     expect(typedMemories.some((memory) => memory.tribute)).toBe(true)
   })
 
-  it('filters by semester and category', () => {
-    const filtered = filterMemories(memories as Memory[], 'The RAH Family', 'Fall 2024')
-    expect(filtered).toHaveLength(1)
-    expect(filtered[0].id).toBe('fall-2024-02')
+  it('filters events by semester', () => {
+    const filtered = filterMemories(memories as Memory[], 'Fall 2024')
+    expect(filtered).toHaveLength(6)
+    expect(filtered.every((event) => event.semester === 'Fall 2024')).toBe(true)
+    expect(filterMemories(memories as Memory[], 'All semesters')).toHaveLength(memories.length)
   })
 
-  it('keeps configured terms, categories and media consistent', () => {
-    for (const memory of memories) {
+  it('keeps configured terms and media consistent', () => {
+    for (const memory of memories as Memory[]) {
       expect(config.semesters).toContain(memory.semester)
-      expect(config.categories).toContain(memory.category)
       expect(memory.imageAlt.trim()).not.toBe('')
-    }
-    const photoMemoryIds = new Set((memories as Memory[]).filter((memory) => !memory.tribute).map((memory) => memory.id))
-    for (const note of messages) expect(photoMemoryIds.has(note.memoryId)).toBe(true)
-    for (const entry of [...memories, ...messages]) {
-      for (const field of ['image', 'audio', 'video', 'captions'] as const) {
-        if (!(field in entry)) continue
-        const path = (entry as Memory)[field]
+      const assets = memory.tribute ? [memory.image, memory.audio, memory.video, memory.captions] : [memory.image]
+      for (const path of assets) {
+        if (!path) continue
         expect(path).toMatch(/^(?:[\w.-]+\/)+[\w.-]+$/)
         expect(path).not.toContain('..')
-        if ((field === 'video' || field === 'captions') && path?.startsWith(usbOnly)) continue
-        expect(existsSync(resolve('public', path!)), path).toBe(true)
+        if (path !== memory.image && path.startsWith(usbOnly)) continue
+        expect(existsSync(resolve('public', path)), path).toBe(true)
       }
     }
   })

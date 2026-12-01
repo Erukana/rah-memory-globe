@@ -24,16 +24,8 @@ export function assetUrl(path: string): string {
   return `${import.meta.env.BASE_URL}${cleanPath}`
 }
 
-export function filterMemories(
-  memories: Memory[],
-  category: string,
-  semester: string,
-): Memory[] {
-  return memories.filter(
-    (memory) =>
-      (category === 'All memories' || memory.category === category) &&
-      (semester === 'All semesters' || memory.semester === semester),
-  )
+export function filterMemories(memories: Memory[], semester: string): Memory[] {
+  return semester === 'All semesters' ? memories : memories.filter((memory) => memory.semester === semester)
 }
 
 export function supportsWebGL(): boolean {

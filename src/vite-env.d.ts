@@ -8,5 +8,4 @@ interface Window {
 
 declare module 'virtual:rah-content' {
   export const memories: import('./types/memory').Memory[]
-  export const messages: import('./types/memory').StaffMessage[]
 }

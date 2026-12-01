@@ -1,6 +1,6 @@
 # A World of Memories
 
-An interactive farewell keepsake for Aleeyah Oliphant-Jean, Assistant Director of Rowan After Hours & Special Events. The globe arranges individual photo tiles into a sphere. The included data covers Fall 2023 through Fall 2026 and gives you seven editable semester chapters.
+An interactive farewell keepsake for Aleeyah Oliphant-Jean, Assistant Director of Rowan After Hours & Special Events. The globe arranges one photo per event into a sphere. The included data covers seven semesters from Fall 2023 through Fall 2026.
 
 ## Run locally
 
@@ -11,28 +11,24 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open the local address printed by Vite and choose **Explore Your World** on the welcome screen. Drag the photo globe to turn it and scroll or pinch to zoom. With a keyboard, Tab to **Open first memory**, then use **Previous** and **Next** in the memory panel. Notes from the RAH team appear inside the photos they belong to. If 3D is unavailable, a 2D fallback opens automatically. Use **Pause motion** to stop ambient motion. The welcome and tribute honor the browser’s reduced-motion setting.
+Open the local address printed by Vite and choose **Explore Your World** on the welcome screen. Drag the photo globe to turn it and scroll or pinch to zoom. Select a photo to see it in full with the event title and semester. With a keyboard, Tab to **Open first memory**, then use **Previous** and **Next** in the event panel. If 3D is unavailable, a 2D fallback opens automatically. Use **Pause motion** to stop ambient motion.
 
 ## Edit the memories
 
 | To change | Edit |
 | --- | --- |
-| Photos, titles, descriptions, contributors, and the final video | `src/data/memories.json` |
-| Staff notes attached to photos | `src/data/messages.json` |
-| Welcome text, semester names, categories, and dates | `src/data/config.json` |
+| Event photos, titles, semesters, and the optional tribute video | `src/data/memories.json` |
+| Welcome text and semester names | `src/data/config.json` |
 | Local photos, audio, and video | `public/memories/`, `public/audio/`, and `public/videos/` |
 | Videos and captions kept on USB | `public/usb-only/` |
 
 1. Copy an approved photo to `public/memories/<semester>/`. Use WebP, JPEG, PNG, or AVIF. Choose a crop that keeps important faces away from the edges. The Pages build creates compressed WebP copies at up to 1,200 pixels on the long edge. The USB editions keep your original image files.
-2. Duplicate an entry in `memories.json`. Give it a unique `id` and adjust its `title`, `semester`, `date`, `category`, `description`, `contributor`, and `appreciation`. Use a matching semester and category from `config.json`.
+2. Add one entry per event in `memories.json`. Give it a unique `id`, the event `title`, and a `semester` from `config.json`.
 3. Set `image` to a path such as `memories/fall-2023/approved-photo.webp`. Paths start inside `public` and use forward slashes. Describe the photo in `imageAlt`.
 4. Set `featured` to `true` to include the memory in the guided journey. The tour follows the order of the featured entries in the file. Remove an entry to remove its tile. Check for other entries that use the same asset before deleting the file.
-5. Add `audio` or `video` for local player controls. Add `transcript` for audio and a WebVTT path in `captions` for video. Use an MP4 with H.264 video for broad playback compatibility. For a short clip approved for the web, provide its actual `videoDurationSeconds` (up to 30 seconds). Keep longer videos and their captions in `public/usb-only/`, which Git ignores. Put the path in the memory record, then build the USB edition locally. A video with no duration set stays out of the Pages build.
-6. Keep one record with `"tribute": true`. Its optional `video`, `captions`, and `transcript` appear in **One Last Memory**.
+5. Keep one record with `"tribute": true` for **One Last Memory**. Only this tile accepts optional `audio`, `video`, `captions`, and `transcript`. For an approved web clip, provide its actual `videoDurationSeconds` (up to 30 seconds). Keep longer videos and their captions in `public/usb-only/`, which Git ignores, and build the USB edition locally.
 
-To add a staff note, create a record in `messages.json` with a unique `id`, the `memoryId` of the photo it belongs to, the approved `contributor`, their `role`, and the approved `message`. Several notes can share the same `memoryId`. The same media rules apply. Provide `imageAlt` if you include an image.
-
-The demo uses fictional sample photography, generic copy, and a synthetic chime and title-card video. The 43 memory records reuse a small set of optimized images so the demo can exercise a fuller globe. The image set was made with built-in ImageGen and exported as `public/placeholders/photo-*.webp`. The generation prompt described a 4-by-3 contact sheet of fictional campus-night snapshots with generic settings, legible thumbnail subjects, and no institutional marks, real events, or identifiable real people. The scenes show a theater, student volunteers, backstage equipment, dancing, silhouettes, board games, a letter, a courtyard, a camera, crafts, a concert audience, and an outdoor gathering.
+The demo uses fictional sample photography. Its 42 event tiles and one tribute tile reuse a small set of optimized images so the demo can exercise a fuller globe. The image set was made with built-in ImageGen and exported as `public/placeholders/photo-*.webp`. The generation prompt described a 4-by-3 contact sheet of fictional campus-night snapshots with generic settings, legible thumbnail subjects, and no institutional marks, real events, or identifiable real people. The scenes show a theater, student volunteers, backstage equipment, dancing, silhouettes, board games, a letter, a courtyard, a camera, crafts, a concert audience, and an outdoor gathering.
 
 <details>
 <summary>ImageGen source prompt</summary>

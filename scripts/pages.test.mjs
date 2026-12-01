@@ -16,11 +16,9 @@ test('the Pages build uses compressed photos and leaves out USB-only and unused 
     assert.ok(Math.max(width, height) <= 1200, file)
   }
 
-  const data = (await Promise.all(['memories', 'messages'].map(async (name) =>
-    JSON.parse(await readFile(`src/data/${name}.json`, 'utf8')),
-  ))).flat()
+  const data = JSON.parse(await readFile('src/data/memories.json', 'utf8'))
   const expectedVideos = new Set(data
-    .filter(({ video, videoDurationSeconds }) => video &&
+    .filter(({ tribute, video, videoDurationSeconds }) => tribute && video &&
       !video.startsWith('usb-only/') && typeof videoDurationSeconds === 'number' &&
       videoDurationSeconds > 0 && videoDurationSeconds <= 30)
     .map(({ video }) => video))

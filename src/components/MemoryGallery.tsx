@@ -9,7 +9,7 @@ export function MemoryGallery({ memories, onSelect }: { memories: Memory[]; onSe
         <h2 id="gallery-title">Memory gallery</h2>
         <p>Every memory from the globe, presented in a keyboard-friendly two-dimensional collection.</p>
       </div>
-      {!memories.length && <p role="status">No memories match these filters. Try another chapter or semester.</p>}
+      {!memories.length && <p role="status">No events are available for this semester.</p>}
       <div className="gallery-grid">
         {memories.map((memory) => (
           <button className={memory.tribute ? 'gallery-card tribute-card' : 'gallery-card'} type="button" key={memory.id} onClick={() => onSelect(memory)}>
@@ -17,7 +17,6 @@ export function MemoryGallery({ memories, onSelect }: { memories: Memory[]; onSe
             <span className="gallery-card-copy">
               <small>{memory.semester}</small>
               <strong>{memory.title}</strong>
-              <span>{memory.category}</span>
             </span>
           </button>
         ))}

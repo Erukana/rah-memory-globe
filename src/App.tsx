@@ -15,19 +15,18 @@ import { MemoryPanel } from './components/MemoryPanel'
 import { Tribute } from './components/Tribute'
 import { Welcome } from './components/Welcome'
 import configData from './data/config.json'
-import { memories, messages } from 'virtual:rah-content'
+import { memories } from 'virtual:rah-content'
 import type { ExperienceConfig, Memory } from './types/memory'
 import { filterMemories, supportsWebGL } from './utils/globe'
 
 const config = configData as ExperienceConfig
-const tributeMemory = memories.find((memory) => memory.tribute)
+const tributeMemory = memories.find((memory) => memory.tribute === true)
 const MemoryGlobe = lazy(() => import('./components/MemoryGlobe').then(({ MemoryGlobe }) => ({ default: MemoryGlobe })))
 
 function App() {
   const systemReducedMotion = useReducedMotion()
   const [welcomeOpen, setWelcomeOpen] = useState(true)
   const [selectedId, setSelectedId] = useState<string>()
-  const [category, setCategory] = useState('All memories')
   const [semester, setSemester] = useState('All semesters')
   const [motionPaused, setMotionPaused] = useState(false)
   const [interacting, setInteracting] = useState(false)
@@ -41,10 +40,11 @@ function App() {
 
   const reducedMotion = Boolean(systemReducedMotion || motionPaused)
   const activeMemories = useMemo(
-    () => filterMemories(memories, category, semester),
-    [category, semester],
+    () => filterMemories(memories, semester),
+    [semester],
   )
   const activeIds = useMemo(() => new Set(activeMemories.map((memory) => memory.id)), [activeMemories])
+  const eventCount = activeMemories.filter((memory) => !memory.tribute).length
   const tourMemories = useMemo(() => memories.filter((memory) => memory.featured && !memory.tribute), [])
   const selectedMemory = tourActive ? tourMemories[tourIndex] : memories.find((memory) => memory.id === selectedId)
 
@@ -84,7 +84,6 @@ function App() {
   }, [reducedMotion, tourActive, tourIndex, tourMemories.length, tourPaused])
 
   function startTour() {
-    setCategory('All memories')
     setSemester('All semesters')
     setTourIndex(0)
     setTourPaused(false)
@@ -135,14 +134,7 @@ function App() {
             <h1>{config.title}</h1>
           </div>
 
-          <div className="filter-panel" aria-label="Filter memories">
-            <label>
-              <span>Chapter</span>
-              <select value={category} onChange={(event) => setCategory(event.target.value)}>
-                <option>All memories</option>
-                {config.categories.map((item) => <option key={item}>{item}</option>)}
-              </select>
-            </label>
+          <div className="filter-panel">
             <label>
               <span>Semester</span>
               <select value={semester} onChange={(event) => setSemester(event.target.value)}>
@@ -150,7 +142,7 @@ function App() {
                 {config.semesters.map((item) => <option key={item}>{item}</option>)}
               </select>
             </label>
-            <p role="status">{activeMemories.length} {activeMemories.length === 1 ? 'memory' : 'memories'}</p>
+            <p role="status">{eventCount} {eventCount === 1 ? 'event' : 'events'}</p>
           </div>
 
           {webglAvailable ? (
@@ -208,7 +200,6 @@ function App() {
 
       <MemoryPanel
         memory={selectedMemory}
-        notes={selectedMemory ? messages.filter((note) => note.memoryId === selectedMemory.id) : undefined}
         onClose={tourActive ? exitTour : () => setSelectedId(undefined)}
         onPrevious={() => navigateMemory(-1)}
         onNext={() => navigateMemory(1)}

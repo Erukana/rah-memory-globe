@@ -65,7 +65,7 @@ try {
   await desktop.getByRole('button', { name: 'Pause motion' }).click()
   assert.equal(await desktop.getByRole('button', { name: 'Gallery', exact: true }).count(), 0)
   assert.equal(await desktop.getByRole('heading', { name: 'Memory gallery', exact: true }).count(), 0)
-  assert.equal(await desktop.getByRole('heading', { name: 'Messages from your RAH family' }).count(), 0)
+  assert.equal(await desktop.getByRole('combobox', { name: 'Chapter' }).count(), 0)
   const bounds = await canvas.boundingBox()
   const center = { x: bounds.x + bounds.width / 2, y: bounds.y + bounds.height / 2 }
   await desktop.mouse.move(center.x, center.y)
@@ -88,23 +88,24 @@ try {
   await desktop.getByRole('dialog').waitFor({ state: 'visible' })
   await desktop.keyboard.press('Escape')
   await desktop.getByRole('dialog').waitFor({ state: 'hidden' })
-  await desktop.getByRole('combobox', { name: 'Chapter' }).selectOption('The RAH Family')
   const semester = desktop.getByRole('combobox', { name: 'Semester' })
   await semester.selectOption('Fall 2024')
-  await desktop.getByText('1 memory', { exact: true }).waitFor()
+  await desktop.getByText('6 events', { exact: true }).waitFor()
   await semester.focus()
   await desktop.keyboard.press('Tab')
   const keyboardMemory = desktop.getByRole('button', { name: 'Open first memory' })
   assert.ok(await keyboardMemory.evaluate((element) => element === document.activeElement))
   await desktop.keyboard.press('Enter')
-  const notePanel = desktop.getByRole('dialog', { name: 'The People Beside You' })
-  await notePanel.getByRole('heading', { name: 'Notes from your RAH family' }).waitFor()
-  assert.match(await notePanel.locator('.memory-image-wrap img').getAttribute('src'), /\/web-photos\/.+\.webp$/)
+  const eventPanel = desktop.getByRole('dialog', { name: 'A Tradition Takes Shape' })
+  await eventPanel.waitFor()
+  assert.equal(await eventPanel.locator('.memory-copy').textContent(), 'A Tradition Takes ShapeFall 2024')
+  assert.equal(await eventPanel.locator('img').count(), 1)
+  assert.match(await eventPanel.locator('.memory-photo').getAttribute('src'), /\/web-photos\/.+\.webp$/)
   await desktop.keyboard.press('Escape')
   await desktop.getByRole('dialog').waitFor({ state: 'hidden' })
   assert.ok(await keyboardMemory.evaluate((element) => element === document.activeElement))
   await desktop.getByRole('button', { name: 'Take a Journey' }).click()
-  await desktop.getByRole('dialog', { name: 'The First Chapter' }).waitFor()
+  await desktop.getByRole('dialog', { name: 'The First Night' }).waitFor()
   await desktop.getByRole('button', { name: 'Pause tour' }).click()
   await desktop.getByRole('button', { name: 'Skip to next memory' }).click()
   await desktop.getByRole('dialog', { name: 'A Night to Remember' }).waitFor()
@@ -114,12 +115,6 @@ try {
     await desktop.locator('main').evaluate((main) => main.scrollIntoView({ behavior: 'instant' }))
     await desktop.screenshot({ path: process.env.RAH_SCREENSHOT })
   }
-  await desktop.getByRole('combobox', { name: 'Chapter' }).selectOption('Messages of Gratitude')
-  await semester.selectOption('Spring 2026')
-  await keyboardMemory.press('Enter')
-  const webMedia = desktop.getByRole('dialog', { name: 'Words We Wanted You to Have' })
-  await webMedia.locator('audio').waitFor()
-  assert.equal(await webMedia.locator('video').count(), 0)
 
   const mobile = await makePage(offline.url, {
     viewport: { width: 390, height: 844 },
@@ -149,28 +144,13 @@ try {
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
   assert.notDeepEqual(await mobileCanvas.screenshot(), beforePinch, 'touch pinch should change the rendered globe')
   assert.equal(await mobile.getByRole('button', { name: 'Gallery', exact: true }).count(), 0)
-  await mobile.getByRole('combobox', { name: 'Chapter' }).selectOption('Messages of Gratitude')
   await mobile.getByRole('combobox', { name: 'Semester' }).selectOption('Fall 2026')
   await mobile.getByRole('button', { name: 'Open first memory' }).press('Enter')
-  await mobile.getByRole('dialog', { name: 'For Every Late Night' }).waitFor()
-  await mobile.getByRole('button', { name: 'Next', exact: true }).tap()
+  await mobile.getByRole('dialog', { name: 'Full Circle' }).waitFor()
+  await mobile.getByRole('button', { name: 'Previous', exact: true }).tap()
   await mobile.getByRole('heading', { name: /With Gratitude,.*Your RAH Family/ }).waitFor()
   await mobile.getByRole('button', { name: 'Close tribute' }).tap()
   await mobile.waitForFunction(() => !document.querySelector('dialog[open]'))
-  await mobile.getByRole('combobox', { name: 'Semester' }).selectOption('Spring 2026')
-  await mobile.getByRole('button', { name: 'Open first memory' }).press('Enter')
-  await mobile.getByRole('dialog', { name: 'Words We Wanted You to Have' }).waitFor()
-  for (const player of await mobile.locator('dialog audio, dialog video').all()) {
-    const played = await player.evaluate(async (element) => {
-      element.muted = true
-      await element.play()
-      const playing = !element.paused && element.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA
-      element.pause()
-      return playing
-    })
-    assert.ok(played, 'local sample media should play')
-  }
-  assert.equal(await mobile.locator('dialog audio, dialog video').count(), 2)
 
   if (process.env.RAH_TEST_KEEPESAKE !== '0') {
     const fileUrl = pathToFileURL(resolve('dist-keepsake/A World of Memories.html')).href
@@ -180,22 +160,17 @@ try {
     await file.locator('.globe-stage canvas').waitFor()
     await file.getByText('Gathering the memories…').waitFor({ state: 'hidden' })
     assert.equal(await file.getByRole('button', { name: 'Gallery', exact: true }).count(), 0)
-    await file.getByRole('combobox', { name: 'Chapter' }).selectOption('Messages of Gratitude')
-    await file.getByRole('combobox', { name: 'Semester' }).selectOption('Spring 2026')
+    await file.getByRole('combobox', { name: 'Semester' }).selectOption('Fall 2024')
     await file.getByRole('button', { name: 'Open first memory' }).press('Enter')
-    await file.getByRole('dialog', { name: 'Words We Wanted You to Have' }).waitFor()
-    const image = file.locator('dialog img')
+    const panel = file.getByRole('dialog', { name: 'A Tradition Takes Shape' })
+    await panel.waitFor()
+    assert.equal(await panel.locator('.memory-copy').textContent(), 'A Tradition Takes ShapeFall 2024')
+    const image = panel.locator('img')
     assert.ok(await image.evaluate((element) => element.complete && element.naturalWidth > 0 && element.src.startsWith('data:')))
-    await file.locator('dialog video').evaluate(async (player) => {
-      player.muted = true
-      await player.play()
-      player.pause()
-    })
-    assert.equal(await file.locator('dialog audio').count(), 1)
   }
   assert.deepEqual(browserErrors, [])
   assert.deepEqual(externalRequests, [])
-  console.log('Passed the one-screen welcome, linked staff notes, globe controls, keyboard navigation, tour, mobile pinch, tribute, compressed web photos and USB-only video playback.')
+  console.log('Passed the 3D globe, semester filtering, one-photo event panels, keyboard navigation, tour, mobile pinch, tribute, and offline file launch.')
 } finally {
   await browser.close()
   await Promise.all(servers.map((server) => server.close()))

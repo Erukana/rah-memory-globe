@@ -3,7 +3,7 @@ import { X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { ExperienceDialog } from './ExperienceDialog'
 import { MemoryMedia } from './MemoryMedia'
-import type { Memory } from '../types/memory'
+import type { TributeMemory } from '../types/memory'
 
 const tributeLines = [
   'You helped create a world of memories.',
@@ -12,7 +12,7 @@ const tributeLines = [
   'Once RAH, Always RAH.',
 ]
 
-export function Tribute({ open, reducedMotion, onClose, memory }: { open: boolean; reducedMotion: boolean; onClose: () => void; memory?: Memory }) {
+export function Tribute({ open, reducedMotion, onClose, memory }: { open: boolean; reducedMotion: boolean; onClose: () => void; memory?: TributeMemory }) {
   const [index, setIndex] = useState(0)
 
   useEffect(() => {

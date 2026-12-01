@@ -2,11 +2,12 @@ import { readFile } from 'node:fs/promises'
 import { extname, resolve } from 'node:path'
 import sharp from 'sharp'
 import { normalizePath, type Plugin } from 'vite'
-import { forWeb, usbOnly, type MediaEntry } from './web-media'
+import type { Memory } from '../src/types/memory'
+import { forWeb, usbOnly } from './web-media'
 
 const contentModule = 'virtual:rah-content'
 const resolvedModule = '\0' + contentModule
-const files = { memories: 'src/data/memories.json', messages: 'src/data/messages.json' }
+const memoriesFile = 'src/data/memories.json'
 const rasterPhoto = /\.(avif|jpe?g|png|webp)$/i
 const maximumWebPhotoEdge = 1200
 
@@ -24,9 +25,7 @@ export function rahContent(pagesBuild: boolean): Plugin {
     async load(id) {
       if (id !== resolvedModule) return
       if (!pagesBuild) {
-        return Object.entries(files).map(([name, file]) =>
-          `export { default as ${name} } from ${JSON.stringify(normalizePath(resolve(root, file)))};`,
-        ).join('\n')
+        return `export { default as memories } from ${JSON.stringify(normalizePath(resolve(root, memoriesFile)))};`
       }
 
       const assets = new Map<string, { source: string; compress: boolean }>()
@@ -41,19 +40,18 @@ export function rahContent(pagesBuild: boolean): Plugin {
         return fileName
       }
 
-      const exports: string[] = []
-      for (const [name, file] of Object.entries(files)) {
-        const records: MediaEntry[] = JSON.parse(await readFile(resolve(root, file), 'utf8'))
-        const webRecords = records.map((record) => {
-          const entry = forWeb(record)
-          if (entry.image) entry.image = addAsset(entry.image, true)
-          for (const field of ['audio', 'video', 'captions'] as const) {
-            if (entry[field]) entry[field] = addAsset(entry[field])
-          }
-          return entry
-        })
-        exports.push(`export const ${name} = ${JSON.stringify(webRecords)};`)
-      }
+      const records: Memory[] = JSON.parse(await readFile(resolve(root, memoriesFile), 'utf8'))
+      const webRecords = records.map((record): Memory => {
+        const { id, title, semester, image, imageAlt, featured } = record
+        const photo = { id, title, semester, image: addAsset(image, true), imageAlt, featured }
+        if (!record.tribute) return photo
+        const { audio, video, captions, videoDurationSeconds, transcript } = record
+        const media = forWeb({ audio, video, captions, videoDurationSeconds })
+        for (const field of ['audio', 'video', 'captions'] as const) {
+          if (media[field]) media[field] = addAsset(media[field])
+        }
+        return { ...media, ...photo, tribute: true, transcript }
+      })
 
       // Emit only what the public version references. The USB builds use the originals.
       for (const [fileName, { source, compress }] of assets) {
@@ -72,7 +70,7 @@ export function rahContent(pagesBuild: boolean): Plugin {
         }
         this.emitFile({ type: 'asset', fileName, source: bytes })
       }
-      return exports.join('\n')
+      return `export const memories = ${JSON.stringify(webRecords)};`
     },
   }
 }

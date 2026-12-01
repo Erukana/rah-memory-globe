@@ -4,7 +4,7 @@ Extract the ZIP to a folder or USB drive. Double-click
 "A World of Memories.html" to open the keepsake in a web browser.
 Chrome was used to verify the file. It needs no installed software
 beyond a browser. A 2D fallback opens automatically if WebGL 2 is unavailable.
-The USB copy includes videos that were left out of the web build.
+The USB copy can include optional tribute media that stays out of the web build.
 
 Alternative launch method for browsers that restrict local HTML files:
 Open Terminal in this folder on a computer with Node.js 22 or newer.

@@ -10,11 +10,9 @@ const types = {
   '.vtt': 'text/vtt;charset=utf-8',
 }
 
-const records = (await Promise.all(['memories', 'messages'].map(async (name) =>
-  JSON.parse(await readFile(`src/data/${name}.json`, 'utf8')),
-))).flat()
-const assets = new Set(records.flatMap(({ image, audio, video, captions }) =>
-  [image, audio, video, captions].filter(Boolean),
+const records = JSON.parse(await readFile('src/data/memories.json', 'utf8'))
+const assets = new Set(records.flatMap(({ image, tribute, audio, video, captions }) =>
+  (tribute ? [image, audio, video, captions] : [image]).filter(Boolean),
 ))
 const embedded = {}
 for (const name of assets) {

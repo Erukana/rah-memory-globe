@@ -49,9 +49,7 @@ export function Tribute({ open, reducedMotion, onClose, memory }: { open: boolea
             ))}
             {(index >= tributeLines.length || reducedMotion) && (
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="final-signoff">
-                {memory?.video
-                  ? <MemoryMedia {...memory} />
-                  : <div className="video-placeholder"><span>Final appreciation video</span><small>Space for a message from the RAH team</small></div>}
+                {memory && <MemoryMedia {...memory} />}
                 <h2>With Gratitude,<br />Your RAH Family</h2>
               </motion.div>
             )}

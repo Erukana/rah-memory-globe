@@ -55,14 +55,17 @@ try {
   }
 
   const desktop = await makePage(pages.url, { viewport: { width: 1350, height: 900 } })
-  await desktop.getByRole('button', { name: 'Skip introduction' }).click()
-  await desktop.getByRole('button', { name: 'Explore Your World' }).click()
+  const welcome = desktop.getByRole('dialog', { name: 'Welcome' })
+  await welcome.waitFor()
+  assert.equal(await welcome.getByRole('button').count(), 1)
+  await welcome.getByRole('button', { name: 'Explore Your World' }).click()
   const canvas = desktop.locator('.globe-stage canvas')
   await canvas.waitFor({ state: 'visible' })
   await desktop.locator('.globe-hint').waitFor()
   await desktop.getByRole('button', { name: 'Pause motion' }).click()
   assert.equal(await desktop.getByRole('button', { name: 'Gallery', exact: true }).count(), 0)
   assert.equal(await desktop.getByRole('heading', { name: 'Memory gallery', exact: true }).count(), 0)
+  assert.equal(await desktop.getByRole('heading', { name: 'Messages from your RAH family' }).count(), 0)
   const bounds = await canvas.boundingBox()
   const center = { x: bounds.x + bounds.width / 2, y: bounds.y + bounds.height / 2 }
   await desktop.mouse.move(center.x, center.y)
@@ -94,7 +97,9 @@ try {
   const keyboardMemory = desktop.getByRole('button', { name: 'Open first memory' })
   assert.ok(await keyboardMemory.evaluate((element) => element === document.activeElement))
   await desktop.keyboard.press('Enter')
-  await desktop.getByRole('dialog', { name: 'The People Beside You' }).waitFor()
+  const notePanel = desktop.getByRole('dialog', { name: 'The People Beside You' })
+  await notePanel.getByRole('heading', { name: 'Notes from your RAH family' }).waitFor()
+  assert.match(await notePanel.locator('.memory-image-wrap img').getAttribute('src'), /\/web-photos\/.+\.webp$/)
   await desktop.keyboard.press('Escape')
   await desktop.getByRole('dialog').waitFor({ state: 'hidden' })
   assert.ok(await keyboardMemory.evaluate((element) => element === document.activeElement))
@@ -109,6 +114,12 @@ try {
     await desktop.locator('main').evaluate((main) => main.scrollIntoView({ behavior: 'instant' }))
     await desktop.screenshot({ path: process.env.RAH_SCREENSHOT })
   }
+  await desktop.getByRole('combobox', { name: 'Chapter' }).selectOption('Messages of Gratitude')
+  await semester.selectOption('Spring 2026')
+  await keyboardMemory.press('Enter')
+  const webMedia = desktop.getByRole('dialog', { name: 'Words We Wanted You to Have' })
+  await webMedia.locator('audio').waitFor()
+  assert.equal(await webMedia.locator('video').count(), 0)
 
   const mobile = await makePage(offline.url, {
     viewport: { width: 390, height: 844 },
@@ -118,7 +129,7 @@ try {
     reducedMotion: 'reduce',
   })
   await mobile.getByRole('button', { name: 'Explore Your World' }).tap()
-  await mobile.getByRole('dialog', { name: 'Cinematic introduction' }).waitFor({ state: 'hidden' })
+  await mobile.getByRole('dialog', { name: 'Welcome' }).waitFor({ state: 'hidden' })
   const mobileCanvas = mobile.locator('.globe-stage canvas')
   await mobileCanvas.waitFor()
   await mobile.getByText('Gathering the memories…').waitFor({ state: 'hidden' })
@@ -145,7 +156,7 @@ try {
   await mobile.getByRole('button', { name: 'Next', exact: true }).tap()
   await mobile.getByRole('heading', { name: /With Gratitude,.*Your RAH Family/ }).waitFor()
   await mobile.getByRole('button', { name: 'Close tribute' }).tap()
-  await mobile.getByRole('dialog').waitFor({ state: 'hidden' })
+  await mobile.waitForFunction(() => !document.querySelector('dialog[open]'))
   await mobile.getByRole('combobox', { name: 'Semester' }).selectOption('Spring 2026')
   await mobile.getByRole('button', { name: 'Open first memory' }).press('Enter')
   await mobile.getByRole('dialog', { name: 'Words We Wanted You to Have' }).waitFor()
@@ -165,7 +176,7 @@ try {
     const fileUrl = pathToFileURL(resolve('dist-keepsake/A World of Memories.html')).href
     const file = await makePage(fileUrl, { reducedMotion: 'reduce' })
     await file.getByRole('button', { name: 'Explore Your World' }).click()
-    await file.getByRole('dialog', { name: 'Cinematic introduction' }).waitFor({ state: 'hidden' })
+    await file.getByRole('dialog', { name: 'Welcome' }).waitFor({ state: 'hidden' })
     await file.locator('.globe-stage canvas').waitFor()
     await file.getByText('Gathering the memories…').waitFor({ state: 'hidden' })
     assert.equal(await file.getByRole('button', { name: 'Gallery', exact: true }).count(), 0)
@@ -184,7 +195,7 @@ try {
   }
   assert.deepEqual(browserErrors, [])
   assert.deepEqual(externalRequests, [])
-  console.log('Passed globe-only desktop, mobile and file views, drag/zoom and tile selection, filtering, keyboard navigation and focus return, tour, emulated mobile pinch, tribute and offline media.')
+  console.log('Passed the one-screen welcome, linked staff notes, globe controls, keyboard navigation, tour, mobile pinch, tribute, compressed web photos and USB-only video playback.')
 } finally {
   await browser.close()
   await Promise.all(servers.map((server) => server.close()))

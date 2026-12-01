@@ -11,25 +11,26 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open the local address printed by Vite. Use **Skip introduction** to go straight to the cover, then **Explore Your World** to enter. Drag the photo globe to turn it and scroll or pinch to zoom. With a keyboard, Tab to **Open first memory**, then use **Previous** and **Next** in the memory panel. If 3D is unavailable, a 2D fallback opens automatically. Use **Pause motion** to stop ambient motion. The intro and tribute honor the browser’s reduced-motion setting.
+Open the local address printed by Vite and choose **Explore Your World** on the welcome screen. Drag the photo globe to turn it and scroll or pinch to zoom. With a keyboard, Tab to **Open first memory**, then use **Previous** and **Next** in the memory panel. Notes from the RAH team appear inside the photos they belong to. If 3D is unavailable, a 2D fallback opens automatically. Use **Pause motion** to stop ambient motion. The welcome and tribute honor the browser’s reduced-motion setting.
 
 ## Edit the memories
 
 | To change | Edit |
 | --- | --- |
 | Photos, titles, descriptions, contributors, and the final video | `src/data/memories.json` |
-| Staff letters, voice notes, or video messages | `src/data/messages.json` |
-| Intro, semester names, categories, and dates on the cover | `src/data/config.json` |
-| Local photos, audio, video, captions | `public/memories/`, `public/audio/`, and `public/videos/` |
+| Staff notes attached to photos | `src/data/messages.json` |
+| Welcome text, semester names, categories, and dates | `src/data/config.json` |
+| Local photos, audio, and video | `public/memories/`, `public/audio/`, and `public/videos/` |
+| Videos and captions kept on USB | `public/usb-only/` |
 
-1. Copy an approved photo to `public/memories/<semester>/`. Use WebP or JPEG. Around 1,000 px on the long edge is a good starting point. Choose a crop that keeps important faces away from the edges.
+1. Copy an approved photo to `public/memories/<semester>/`. Use WebP, JPEG, PNG, or AVIF. Choose a crop that keeps important faces away from the edges. The Pages build creates compressed WebP copies at up to 1,200 pixels on the long edge. The USB editions keep your original image files.
 2. Duplicate an entry in `memories.json`. Give it a unique `id` and adjust its `title`, `semester`, `date`, `category`, `description`, `contributor`, and `appreciation`. Use a matching semester and category from `config.json`.
 3. Set `image` to a path such as `memories/fall-2023/approved-photo.webp`. Paths start inside `public` and use forward slashes. Describe the photo in `imageAlt`.
 4. Set `featured` to `true` to include the memory in the guided journey. The tour follows the order of the featured entries in the file. Remove an entry to remove its tile. Check for other entries that use the same asset before deleting the file.
-5. Add `audio` or `video` for local player controls. Add `transcript` for audio and a WebVTT path in `captions` for video. Use an MP4 with H.264 video for broad playback compatibility. The audio and video players require a visitor to start playback.
+5. Add `audio` or `video` for local player controls. Add `transcript` for audio and a WebVTT path in `captions` for video. Use an MP4 with H.264 video for broad playback compatibility. For a short clip approved for the web, provide its actual `videoDurationSeconds` (up to 30 seconds). Keep longer videos and their captions in `public/usb-only/`, which Git ignores. Put the path in the memory record, then build the USB edition locally. A video with no duration set stays out of the Pages build.
 6. Keep one record with `"tribute": true`. Its optional `video`, `captions`, and `transcript` appear in **One Last Memory**.
 
-To add a staff letter, create a record in `messages.json` with a unique `id`, the approved `contributor`, their `role`, and the approved `message`. The same media fields are supported. Provide `imageAlt` if you include an image.
+To add a staff note, create a record in `messages.json` with a unique `id`, the `memoryId` of the photo it belongs to, the approved `contributor`, their `role`, and the approved `message`. Several notes can share the same `memoryId`. The same media rules apply. Provide `imageAlt` if you include an image.
 
 The demo uses fictional sample photography, generic copy, and a synthetic chime and title-card video. The 43 memory records reuse a small set of optimized images so the demo can exercise a fuller globe. The image set was made with built-in ImageGen and exported as `public/placeholders/photo-*.webp`. The generation prompt described a 4-by-3 contact sheet of fictional campus-night snapshots with generic settings, legible thumbnail subjects, and no institutional marks, real events, or identifiable real people. The scenes show a theater, student volunteers, backstage equipment, dancing, silhouettes, board games, a letter, a courtyard, a camera, crafts, a concert audience, and an outdoor gathering.
 
@@ -46,6 +47,7 @@ Use case: photorealistic-natural. One landscape, edge-to-edge 4-column by 3-row 
 pnpm check
 pnpm test
 pnpm build
+pnpm test:pages
 pnpm build:offline
 pnpm test:offline
 pnpm build:keepsake
@@ -57,7 +59,7 @@ Before giving someone the keepsake, try the actual media, tab and Escape navigat
 
 ## GitHub Pages
 
-The workflow runs checks and builds on pull requests, pushes to `main`, and manual runs. Production deployment is gated by the repository Actions variable `PAGES_DEPLOY_ENABLED`. Leave that variable unset while developing.
+The workflow checks and builds the web edition on pull requests, pushes to `main`, and manual runs. It packages only the web assets referenced by the keepsake. Build the USB edition on your computer, where the original videos live. Production deployment is gated by the repository Actions variable `PAGES_DEPLOY_ENABLED`. Leave that variable unset while developing.
 
 Once the owner has approved the site audience:
 
@@ -95,4 +97,4 @@ Open `http://127.0.0.1:4173/`. The launcher binds to loopback and serves the bun
 
 ## Architecture
 
-React manages the filters, gallery, introduction, panels, and tour. Three.js, React Three Fiber, and Drei handle camera orbit, photo planes, and star effects. A Fibonacci distribution determines tile positions across the sphere. The filters change tile emphasis without changing the positions, and the 2D gallery uses the same local JSON. The regular build loads the 3D code on demand. The file edition bundles the 3D code and media into one HTML file so it can launch from a USB drive.
+React manages the welcome, filters, panels, and tour. Three.js, React Three Fiber, and Drei handle camera orbit, photo planes, and star effects. A Fibonacci distribution determines tile positions across the sphere. The filters change tile emphasis without changing the positions, and the 2D fallback uses the same local JSON. The web build loads the 3D code on demand and emits only the media it uses. The file edition bundles the 3D code and media into one HTML file so it can launch from a USB drive.

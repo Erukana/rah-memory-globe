@@ -8,21 +8,24 @@ vi.mock('./utils/globe', async (importOriginal) => ({
 
 async function explore() {
   render(<App />)
-  fireEvent.click(screen.getByRole('button', { name: 'Skip introduction' }))
-  fireEvent.click(await screen.findByRole('button', { name: 'Explore Your World' }, { timeout: 3000 }))
-  await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Cinematic introduction' })).not.toBeInTheDocument(), { timeout: 3000 })
+  const welcome = screen.getByRole('dialog', { name: 'Welcome' })
+  fireEvent.click(within(welcome).getByRole('button', { name: 'Explore Your World' }))
+  await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Welcome' })).not.toBeInTheDocument(), { timeout: 3000 })
 }
 
 test('the WebGL fallback applies both filters and opens a memory', async () => {
   await explore()
   expect(screen.getByText(/3D globe is unavailable/)).toBeInTheDocument()
   expect(screen.queryByRole('button', { name: /^Gallery$/ })).not.toBeInTheDocument()
+  expect(screen.queryByRole('heading', { name: 'Messages from your RAH family' })).not.toBeInTheDocument()
   fireEvent.change(screen.getByRole('combobox', { name: 'Chapter' }), { target: { value: 'The RAH Family' } })
   fireEvent.change(screen.getByRole('combobox', { name: 'Semester' }), { target: { value: 'Fall 2024' } })
   expect(screen.getByText('1 memory', { exact: true })).toBeInTheDocument()
   fireEvent.click(screen.getByRole('button', { name: /The People Beside You/ }))
   const panel = screen.getByRole('dialog', { name: 'The People Beside You' })
   expect(within(panel).getByRole('heading', { name: 'The People Beside You' })).toBeInTheDocument()
+  expect(within(panel).getByRole('heading', { name: 'Notes from your RAH family' })).toBeInTheDocument()
+  expect(within(panel).getByText(/A Future Contributor/)).toBeInTheDocument()
   expect(within(panel).getByRole('button', { name: /^Next$/ })).toBeInTheDocument()
   fireEvent.click(within(panel).getByRole('button', { name: 'Close memory' }))
   await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())

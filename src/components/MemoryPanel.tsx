@@ -1,20 +1,21 @@
 import { AnimatePresence } from 'framer-motion'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import type { ReactNode } from 'react'
-import type { Memory } from '../types/memory'
+import type { Memory, StaffMessage } from '../types/memory'
 import { assetUrl } from '../utils/globe'
 import { ExperienceDialog } from './ExperienceDialog'
 import { MemoryMedia } from './MemoryMedia'
 
 interface MemoryPanelProps {
   memory?: Memory
+  notes?: StaffMessage[]
   onClose: () => void
   onPrevious: () => void
   onNext: () => void
   tourControls?: ReactNode
 }
 
-export function MemoryPanel({ memory, onClose, onPrevious, onNext, tourControls }: MemoryPanelProps) {
+export function MemoryPanel({ memory, notes, onClose, onPrevious, onNext, tourControls }: MemoryPanelProps) {
   return (
     <AnimatePresence>
       {memory && !memory.tribute && (
@@ -33,6 +34,19 @@ export function MemoryPanel({ memory, onClose, onPrevious, onNext, tourControls 
             <blockquote>{memory.appreciation}</blockquote>
             <p className="contributor">— {memory.contributor}</p>
             <MemoryMedia key={memory.id} {...memory} />
+            {!!notes?.length && (
+              <section className="memory-notes" aria-labelledby="memory-notes-title">
+                <h3 id="memory-notes-title">Notes from your RAH family</h3>
+                {notes.map((note) => (
+                  <blockquote className="memory-note" key={note.id}>
+                    {note.image && <img src={assetUrl(note.image)} alt={note.imageAlt ?? ''} loading="lazy" />}
+                    <p>{note.message}</p>
+                    <footer>{note.contributor} · {note.role}</footer>
+                    <MemoryMedia {...note} title={note.contributor} />
+                  </blockquote>
+                ))}
+              </section>
+            )}
           </div>
           {tourControls ?? <div className="panel-nav">
             <button type="button" onClick={onPrevious}><ChevronLeft size={18} /> Previous</button>

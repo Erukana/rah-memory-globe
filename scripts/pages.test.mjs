@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict'
+import { readFile, readdir } from 'node:fs/promises'
+import { test } from 'node:test'
+import sharp from 'sharp'
+
+test('the Pages build uses compressed photos and leaves out USB-only and unused files', async () => {
+  const files = (await readdir('dist', { recursive: true })).map((file) => file.replaceAll('\\', '/'))
+  const html = await readFile('dist/index.html', 'utf8')
+  assert.match(html, /\/rah-memory-globe\/assets\//)
+  assert.ok(!files.some((file) => file === 'usb-only' || file.startsWith('usb-only/')))
+  const photos = files.filter((file) => file.startsWith('web-photos/') && file.endsWith('.webp'))
+  assert.ok(photos.length > 0)
+  for (const file of photos) {
+    const { format, width, height } = await sharp(`dist/${file}`).metadata()
+    assert.equal(format, 'webp')
+    assert.ok(Math.max(width, height) <= 1200, file)
+  }
+
+  const data = (await Promise.all(['memories', 'messages'].map(async (name) =>
+    JSON.parse(await readFile(`src/data/${name}.json`, 'utf8')),
+  ))).flat()
+  const expectedVideos = new Set(data
+    .filter(({ video, videoDurationSeconds }) => video &&
+      !video.startsWith('usb-only/') && typeof videoDurationSeconds === 'number' &&
+      videoDurationSeconds > 0 && videoDurationSeconds <= 30)
+    .map(({ video }) => video))
+  for (const { video } of data) {
+    if (video) assert.equal(files.includes(video), expectedVideos.has(video), video)
+  }
+})

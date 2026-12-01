@@ -21,6 +21,7 @@ export interface Memory {
   appreciation: string
   audio?: string
   video?: string
+  videoDurationSeconds?: number
   captions?: string
   transcript?: string
   featured: boolean
@@ -29,6 +30,7 @@ export interface Memory {
 
 export interface StaffMessage {
   id: string
+  memoryId: string
   contributor: string
   role: string
   message: string
@@ -36,6 +38,7 @@ export interface StaffMessage {
   imageAlt?: string
   audio?: string
   video?: string
+  videoDurationSeconds?: number
   captions?: string
   transcript?: string
 }
@@ -46,7 +49,6 @@ export interface ExperienceConfig {
   role: string
   dateRange: string
   recipient: string
-  introLines: string[]
   semesters: string[]
   categories: MemoryCategory[]
 }

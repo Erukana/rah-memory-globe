@@ -2,6 +2,7 @@ node_modules/
 dist/
 dist-offline/
 dist-keepsake/
+public/usb-only/
 .DS_Store
 *.local
 *.log

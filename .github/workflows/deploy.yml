@@ -22,9 +22,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
       - run: pnpm build
-      - run: pnpm build:offline
-      - run: pnpm test:offline
-      - run: pnpm build:keepsake
+      - run: pnpm test:pages
       - name: Prepare Pages
         if: github.ref == 'refs/heads/main' && vars.PAGES_DEPLOY_ENABLED == 'true'
         uses: actions/configure-pages@v5

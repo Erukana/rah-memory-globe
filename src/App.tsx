@@ -4,34 +4,28 @@ import {
   CirclePlay,
   Pause,
   Play,
-  RotateCcw,
   SkipForward,
   Sparkles,
   X,
 } from 'lucide-react'
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
 import { GlobeBoundary } from './components/GlobeBoundary'
-import { Introduction } from './components/Introduction'
 import { MemoryGallery } from './components/MemoryGallery'
 import { MemoryPanel } from './components/MemoryPanel'
-import { StaffMessages } from './components/StaffMessages'
 import { Tribute } from './components/Tribute'
+import { Welcome } from './components/Welcome'
 import configData from './data/config.json'
-import memoriesData from './data/memories.json'
-import messagesData from './data/messages.json'
-import type { ExperienceConfig, Memory, StaffMessage } from './types/memory'
+import { memories, messages } from 'virtual:rah-content'
+import type { ExperienceConfig, Memory } from './types/memory'
 import { filterMemories, supportsWebGL } from './utils/globe'
 
 const config = configData as ExperienceConfig
-const memories = memoriesData as Memory[]
-const messages = messagesData as StaffMessage[]
 const tributeMemory = memories.find((memory) => memory.tribute)
 const MemoryGlobe = lazy(() => import('./components/MemoryGlobe').then(({ MemoryGlobe }) => ({ default: MemoryGlobe })))
 
 function App() {
   const systemReducedMotion = useReducedMotion()
-  const [introOpen, setIntroOpen] = useState(true)
-  const [assembled, setAssembled] = useState(false)
+  const [welcomeOpen, setWelcomeOpen] = useState(true)
   const [selectedId, setSelectedId] = useState<string>()
   const [category, setCategory] = useState('All memories')
   const [semester, setSemester] = useState('All semesters')
@@ -53,7 +47,6 @@ function App() {
   const activeIds = useMemo(() => new Set(activeMemories.map((memory) => memory.id)), [activeMemories])
   const tourMemories = useMemo(() => memories.filter((memory) => memory.featured && !memory.tribute), [])
   const selectedMemory = tourActive ? tourMemories[tourIndex] : memories.find((memory) => memory.id === selectedId)
-  const revealGlobe = useCallback(() => setAssembled(true), [])
 
   const selectMemory = useCallback((memory: Memory) => {
     setExploredIds((current) => current.has(memory.id) ? current : new Set(current).add(memory.id))
@@ -128,7 +121,6 @@ function App() {
           <span><strong>A World of Memories</strong><small>{config.dateRange}</small></span>
         </button>
         <nav aria-label="Experience controls">
-          <button type="button" className="header-button" onClick={() => { setAssembled(false); setIntroOpen(true) }}><RotateCcw size={16} /> Replay intro</button>
           <button type="button" className="header-button" onClick={() => setMotionPaused((value) => !value)}>
             {motionPaused ? <CirclePlay size={17} /> : <CirclePause size={17} />}
             {motionPaused ? 'Resume motion' : 'Pause motion'}
@@ -171,7 +163,7 @@ function App() {
                     selectedId={selectedMemory?.id}
                     paused={motionPaused || interacting || tourPaused || tributeOpen}
                     reducedMotion={reducedMotion}
-                    assembled={assembled}
+                    assembled={!welcomeOpen || reducedMotion}
                     onSelect={selectMemory}
                     onInteractionChange={setInteracting}
                   />
@@ -207,8 +199,6 @@ function App() {
           </div>
         </section>
 
-        <StaffMessages messages={messages} />
-
         <footer className="site-footer">
           <span className="footer-star" aria-hidden="true">✦</span>
           <h2>You helped create this world.<br />Now it’s yours to explore.</h2>
@@ -218,6 +208,7 @@ function App() {
 
       <MemoryPanel
         memory={selectedMemory}
+        notes={selectedMemory ? messages.filter((note) => note.memoryId === selectedMemory.id) : undefined}
         onClose={tourActive ? exitTour : () => setSelectedId(undefined)}
         onPrevious={() => navigateMemory(-1)}
         onNext={() => navigateMemory(1)}
@@ -244,7 +235,7 @@ function App() {
       <Tribute open={tributeOpen} reducedMotion={reducedMotion} onClose={() => setTributeOpen(false)} memory={tributeMemory} />
 
       <AnimatePresence>
-        {introOpen && <Introduction config={config} reducedMotion={reducedMotion} onReveal={revealGlobe} onComplete={() => setIntroOpen(false)} />}
+        {welcomeOpen && <Welcome config={config} onExplore={() => setWelcomeOpen(false)} />}
       </AnimatePresence>
     </div>
     </MotionConfig>

@@ -21,13 +21,14 @@ import { filterMemories, supportsWebGL } from './utils/globe'
 
 const config = configData as ExperienceConfig
 const tributeMemory = memories.find((memory) => memory.tribute === true)
+const defaultSemester = config.semesters.find((term) => filterMemories(memories, term).length > 0) ?? config.semesters[0]
 const MemoryGlobe = lazy(() => import('./components/MemoryGlobe').then(({ MemoryGlobe }) => ({ default: MemoryGlobe })))
 
 function App() {
   const systemReducedMotion = useReducedMotion()
   const [welcomeOpen, setWelcomeOpen] = useState(true)
   const [selectedId, setSelectedId] = useState<string>()
-  const [semester, setSemester] = useState('All semesters')
+  const [semester, setSemester] = useState(defaultSemester)
   const [motionPaused, setMotionPaused] = useState(false)
   const [interacting, setInteracting] = useState(false)
   const [tributeOpen, setTributeOpen] = useState(false)
@@ -39,14 +40,20 @@ function App() {
   const [webglAvailable, setWebglAvailable] = useState(supportsWebGL)
 
   const reducedMotion = Boolean(systemReducedMotion || motionPaused)
-  const activeMemories = useMemo(
+  const semesterEvents = useMemo(
     () => filterMemories(memories, semester),
     [semester],
   )
-  const activeIds = useMemo(() => new Set(activeMemories.map((memory) => memory.id)), [activeMemories])
-  const eventCount = activeMemories.filter((memory) => !memory.tribute).length
-  const tourMemories = useMemo(() => memories.filter((memory) => memory.featured && !memory.tribute), [])
-  const selectedMemory = tourActive ? tourMemories[tourIndex] : memories.find((memory) => memory.id === selectedId)
+  const visibleMemories = useMemo(
+    () => semesterEvents.length && tributeMemory ? [...semesterEvents, tributeMemory] : semesterEvents,
+    [semesterEvents],
+  )
+  const eventCount = semesterEvents.length
+  const tourMemories = useMemo(() => {
+    const featured = semesterEvents.filter((event) => event.featured)
+    return featured.length ? featured : semesterEvents
+  }, [semesterEvents])
+  const selectedMemory = tourActive ? tourMemories[tourIndex] : visibleMemories.find((memory) => memory.id === selectedId)
 
   const selectMemory = useCallback((memory: Memory) => {
     setExploredIds((current) => current.has(memory.id) ? current : new Set(current).add(memory.id))
@@ -63,14 +70,14 @@ function App() {
   }, [exploredIds.size])
 
   const navigateMemory = useCallback((direction: 1 | -1) => {
-    const collection = activeMemories.length ? activeMemories : memories
-    const currentIndex = collection.findIndex((memory) => memory.id === selectedId)
-    const nextIndex = (currentIndex + direction + collection.length) % collection.length
-    selectMemory(collection[nextIndex])
-  }, [activeMemories, selectMemory, selectedId])
+    if (!visibleMemories.length) return
+    const currentIndex = visibleMemories.findIndex((memory) => memory.id === selectedId)
+    const nextIndex = (currentIndex + direction + visibleMemories.length) % visibleMemories.length
+    selectMemory(visibleMemories[nextIndex])
+  }, [visibleMemories, selectMemory, selectedId])
 
   useEffect(() => {
-    if (!tourActive || tourPaused) return
+    if (!tourActive || tourPaused || !tourMemories.length) return
     const timer = window.setTimeout(() => {
       if (tourIndex >= tourMemories.length - 1) {
         setTourActive(false)
@@ -84,10 +91,15 @@ function App() {
   }, [reducedMotion, tourActive, tourIndex, tourMemories.length, tourPaused])
 
   function startTour() {
-    setSemester('All semesters')
     setTourIndex(0)
     setTourPaused(false)
     setTourActive(true)
+  }
+
+  function changeSemester(term: string) {
+    exitTour()
+    setInteracting(false)
+    setSemester(term)
   }
 
   function advanceTour() {
@@ -137,21 +149,24 @@ function App() {
           <div className="filter-panel">
             <label>
               <span>Semester</span>
-              <select value={semester} onChange={(event) => setSemester(event.target.value)}>
-                <option>All semesters</option>
+              <select value={semester} onChange={(event) => changeSemester(event.target.value)}>
                 {config.semesters.map((item) => <option key={item}>{item}</option>)}
               </select>
             </label>
             <p role="status">{eventCount} {eventCount === 1 ? 'event' : 'events'}</p>
           </div>
 
-          {webglAvailable ? (
+          {!eventCount ? (
+            <div className="term-empty">
+              <h2>{semester}</h2>
+              <p>Events for this semester will appear here.</p>
+            </div>
+          ) : webglAvailable ? (
             <>
               <GlobeBoundary onUnavailable={() => setWebglAvailable(false)}>
                 <Suspense fallback={<p className="globe-loading" role="status">Gathering the memories…</p>}>
                   <MemoryGlobe
-                    memories={memories}
-                    activeIds={activeIds}
+                    memories={visibleMemories}
                     selectedId={selectedMemory?.id}
                     paused={motionPaused || interacting || tourPaused || tributeOpen}
                     reducedMotion={reducedMotion}
@@ -161,16 +176,14 @@ function App() {
                   />
                 </Suspense>
               </GlobeBoundary>
-              {activeMemories.length > 0 && (
-                <button className="keyboard-memories" type="button" onClick={() => selectMemory(activeMemories[0])}>
-                  Open first memory
-                </button>
-              )}
+              <button className="keyboard-memories" type="button" onClick={() => selectMemory(visibleMemories[0])}>
+                Open first memory
+              </button>
             </>
           ) : (
             <div className="gallery-view-wrap">
               <p className="webgl-note">The 3D globe is unavailable in this browser, so the accessible gallery is shown instead.</p>
-              <MemoryGallery memories={activeMemories} onSelect={selectMemory} />
+              <MemoryGallery memories={visibleMemories} onSelect={selectMemory} />
             </div>
           )}
 
@@ -182,9 +195,9 @@ function App() {
         <section className="timeline" aria-labelledby="timeline-title">
           <h2 id="timeline-title">Explore by semester</h2>
           <div role="group" aria-label="Semester timeline">
-            {['All semesters', ...config.semesters].map((term) => (
+            {config.semesters.map((term) => (
               <button type="button" key={term} aria-pressed={semester === term} onClick={() => {
-                setSemester(term)
+                changeSemester(term)
                 document.querySelector('.experience')?.scrollIntoView({ behavior: reducedMotion ? 'instant' : 'smooth' })
               }}>{term}</button>
             ))}

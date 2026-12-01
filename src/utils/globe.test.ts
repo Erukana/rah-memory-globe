@@ -23,11 +23,19 @@ describe('memory content', () => {
     expect(typedMemories.some((memory) => memory.tribute)).toBe(true)
   })
 
-  it('filters events by semester', () => {
-    const filtered = filterMemories(memories as Memory[], 'Fall 2024')
-    expect(filtered).toHaveLength(6)
-    expect(filtered.every((event) => event.semester === 'Fall 2024')).toBe(true)
-    expect(filterMemories(memories as Memory[], 'All semesters')).toHaveLength(memories.length)
+  it('shows only the current semester even with 252 events across seven terms', () => {
+    const events = filterMemories(memories as Memory[], 'Fall 2023')
+    expect(events).toHaveLength(36)
+    expect(filterMemories(memories as Memory[], 'Fall 2026')).toHaveLength(0)
+    const fullSchedule = config.semesters.flatMap((semester) =>
+      events.map((event) => ({ ...event, id: `${semester}-${event.id}`, semester })),
+    )
+    expect(fullSchedule).toHaveLength(252)
+    for (const semester of config.semesters) {
+      const filtered = filterMemories(fullSchedule, semester)
+      expect(filtered).toHaveLength(36)
+      expect(filtered.every((event) => event.semester === semester)).toBe(true)
+    }
   })
 
   it('keeps configured terms and media consistent', () => {

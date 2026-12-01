@@ -1,6 +1,6 @@
 # A World of Memories
 
-An interactive farewell keepsake for Aleeyah Oliphant-Jean, Assistant Director of Rowan After Hours & Special Events. The globe arranges one photo per event into a sphere. The included data covers seven semesters from Fall 2023 through Fall 2026.
+An interactive farewell keepsake for Aleeyah Oliphant-Jean, Assistant Director of Rowan After Hours & Special Events. The globe arranges one photo per event into a sphere. There are 36 Fall 2023 events with photo placeholders, and six further semesters ready for their event lists.
 
 ## Run locally
 
@@ -11,7 +11,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open the local address printed by Vite and choose **Explore Your World** on the welcome screen. Drag the photo globe to turn it and scroll or pinch to zoom. Select a photo to see it in full with the event title and semester. With a keyboard, Tab to **Open first memory**, then use **Previous** and **Next** in the event panel. If 3D is unavailable, a 2D fallback opens automatically. Use **Pause motion** to stop ambient motion.
+Open the local address printed by Vite and choose **Explore Your World** on the welcome screen. The globe displays one semester at a time. Drag to turn it, scroll or pinch to zoom, and select a tile to see the photo with its event title and semester. With a keyboard, Tab to **Open first memory**, then use **Previous** and **Next** in the event panel. If 3D is unavailable, a 2D fallback opens automatically. Use **Pause motion** to stop ambient motion.
 
 ## Edit the memories
 
@@ -23,19 +23,12 @@ Open the local address printed by Vite and choose **Explore Your World** on the 
 | Videos and captions kept on USB | `public/usb-only/` |
 
 1. Copy an approved photo to `public/memories/<semester>/`. Use WebP, JPEG, PNG, or AVIF. Choose a crop that keeps important faces away from the edges. The Pages build creates compressed WebP copies at up to 1,200 pixels on the long edge. The USB editions keep your original image files.
-2. Add one entry per event in `memories.json`. Give it a unique `id`, the event `title`, and a `semester` from `config.json`.
-3. Set `image` to a path such as `memories/fall-2023/approved-photo.webp`. Paths start inside `public` and use forward slashes. Describe the photo in `imageAlt`.
-4. Set `featured` to `true` to include the memory in the guided journey. The tour follows the order of the featured entries in the file. Remove an entry to remove its tile. Check for other entries that use the same asset before deleting the file.
-5. Keep one record with `"tribute": true` for **One Last Memory**. Only this tile accepts optional `audio`, `video`, `captions`, and `transcript`. For an approved web clip, provide its actual `videoDurationSeconds` (up to 30 seconds). Keep longer videos and their captions in `public/usb-only/`, which Git ignores, and build the USB edition locally.
+2. Add one entry per event in `memories.json`. Give it a unique `id`, the event `title`, and a `semester` from `config.json`. An optional `date` in `YYYY-MM-DD` format preserves the exact date in the source.
+3. Use `placeholders/photo-pending.svg` until the photo is ready. Then set `image` to a path such as `memories/fall-2023/approved-photo.webp` and describe the photo in `imageAlt`. Paths start inside `public` and use forward slashes.
+4. **Take a Journey** follows the events in the current semester in file order. To tour only selected events in a semester, set `featured` to `true` on those entries.
+5. Keep one record with `"tribute": true` for **One Last Memory**. The tribute tile is available in each semester that has events. Only this tile accepts optional `audio`, `video`, `captions`, and `transcript`. For an approved web clip, provide its actual `videoDurationSeconds` (up to 30 seconds). Keep longer videos and their captions in `public/usb-only/`, which Git ignores, and build the USB edition locally.
 
-The demo uses fictional sample photography. Its 42 event tiles and one tribute tile reuse a small set of optimized images so the demo can exercise a fuller globe. The image set was made with built-in ImageGen and exported as `public/placeholders/photo-*.webp`. The generation prompt described a 4-by-3 contact sheet of fictional campus-night snapshots with generic settings, legible thumbnail subjects, and no institutional marks, real events, or identifiable real people. The scenes show a theater, student volunteers, backstage equipment, dancing, silhouettes, board games, a letter, a courtyard, a camera, crafts, a concert audience, and an outdoor gathering.
-
-<details>
-<summary>ImageGen source prompt</summary>
-
-Use case: photorealistic-natural. One landscape, edge-to-edge 4-column by 3-row contact sheet of exactly 12 fictional campus-night snapshots for a demo memory globe. Straight equal panel boundaries at exact multiples of 25% width and 33.333% height. Each cell is an independent rectangular picture that can be cropped mechanically. Zero gutters, margins, borders, typography, labels, watermark, institutional marks, or identifiable real people. Everyday editorial photography with subtle film grain, legible subjects and distinct palettes. Row 1 from left: empty theater lit amber, group of fictional adult student volunteers in a warm lobby, hands untangling backstage cables, magenta disco-ball dance floor. Row 2: silhouettes beneath a golden spotlight, laughing friends at a board-game table, sealed gold envelope on a desk, dawn over a campus courtyard. Row 3: instant camera and prints on a table, overhead craft night with bright materials, blue stage crowd from behind, string-lit outdoor gathering with navy blue sky. Make each frame fill its entire cell and keep all salient subjects well away from the cell seams. Each photograph should read clearly at thumbnail scale. Generic campus only, and no real events depicted.
-
-</details>
+At 36 events per semester, seven semesters would have 252 event photos. Only the selected semester's tiles load into the globe, so adding other semesters does not crowd the current view.
 
 ## Verify a change
 
@@ -93,4 +86,4 @@ Open `http://127.0.0.1:4173/`. The launcher binds to loopback and serves the bun
 
 ## Architecture
 
-React manages the welcome, filters, panels, and tour. Three.js, React Three Fiber, and Drei handle camera orbit, photo planes, and star effects. A Fibonacci distribution determines tile positions across the sphere. The filters change tile emphasis without changing the positions, and the 2D fallback uses the same local JSON. The web build loads the 3D code on demand and emits only the media it uses. The file edition bundles the 3D code and media into one HTML file so it can launch from a USB drive.
+React manages the welcome, semester selection, panels, and tour. Three.js, React Three Fiber, and Drei handle camera orbit, photo planes, and star effects. A Fibonacci distribution places the selected semester's tiles across the sphere, and the 2D fallback reads the same local JSON. The web build loads the 3D code on demand and emits only referenced media. The file edition embeds the 3D code and media so it can launch from a USB drive.

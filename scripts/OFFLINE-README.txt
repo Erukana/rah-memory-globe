@@ -12,5 +12,6 @@ Run "node serve-offline.mjs", then open http://127.0.0.1:4173/.
 Press Ctrl+C in Terminal when finished. If port 4173 is busy, set
 RAH_OFFLINE_PORT to another port before launching.
 
-This copy contains fictional sample imagery and sample text. Replace the
-sample content in the project and rebuild to make the personalized gift.
+This copy includes the Fall 2023 event list with photo placeholders.
+Add the approved event photos and the other semester lists in the project,
+then rebuild the personalized copy.

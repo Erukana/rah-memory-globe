@@ -1,311 +1,291 @@
 [
   {
-    "id": "fall-2023-01",
-    "title": "The First Night",
+    "id": "fall-2023-0907",
+    "title": "RAH Kickoff Weekend: Dec' Your Dorm",
     "semester": "Fall 2023",
-    "image": "placeholders/photo-stage.webp",
-    "imageAlt": "An empty theater with amber curtains (fictional sample image)",
-    "featured": true
+    "date": "2023-09-07",
+    "image": "placeholders/photo-pending.svg",
+    "imageAlt": "Event photo placeholder"
   },
   {
-    "id": "fall-2023-02",
-    "title": "Finding Our Rhythm",
+    "id": "fall-2023-0908",
+    "title": "RAH Kickoff Weekend: Ice Cream Social",
     "semester": "Fall 2023",
-    "image": "placeholders/photo-team.webp",
-    "imageAlt": "Student volunteers talking in a warmly lit lobby (fictional sample image)"
+    "date": "2023-09-08",
+    "image": "placeholders/photo-pending.svg",
+    "imageAlt": "Event photo placeholder"
   },
   {
-    "id": "fall-2023-03",
-    "title": "After the Doors Closed",
+    "id": "fall-2023-0909",
+    "title": "RAH Kickoff Weekend: RAH Gone Wild",
     "semester": "Fall 2023",
-    "image": "placeholders/photo-backstage.webp",
-    "imageAlt": "Hands coiling cables on a backstage worktable (fictional sample image)"
+    "date": "2023-09-09",
+    "image": "placeholders/photo-pending.svg",
+    "imageAlt": "Event photo placeholder"
   },
   {
-    "id": "fall-2023-04",
-    "title": "A Night to Remember",
+    "id": "fall-2023-0914",
+    "title": "Dungeons and DRAHgons",
     "semester": "Fall 2023",
-    "image": "placeholders/photo-disco.webp",
-    "imageAlt": "Dancers under a magenta disco ball (fictional sample image)",
-    "featured": true
+    "date": "2023-09-14",
+    "image": "placeholders/photo-pending.svg",
+    "imageAlt": "Event photo placeholder"
   },
   {
-    "id": "fall-2023-05",
-    "title": "Before the First Late Night",
+    "id": "fall-2023-0915",
+    "title": "RAH by the Ocean",
     "semester": "Fall 2023",
-    "image": "placeholders/photo-string-lights.webp",
-    "imageAlt": "An outdoor gathering under string lights (fictional sample image)"
+    "date": "2023-09-15",
+    "image": "placeholders/photo-pending.svg",
+    "imageAlt": "Event photo placeholder"
   },
   {
-    "id": "fall-2023-06",
-    "title": "Around the Table",
+    "id": "fall-2023-0916",
+    "title": "Saturday Night Lights",
     "semester": "Fall 2023",
-    "image": "placeholders/photo-board-games.webp",
-    "imageAlt": "Friends playing a board game around a table (fictional sample image)"
+    "date": "2023-09-16",
+    "image": "placeholders/photo-pending.svg",
+    "imageAlt": "Event photo placeholder"
   },
   {
-    "id": "spring-2024-01",
-    "title": "Growing Together",
-    "semester": "Spring 2024",
-    "image": "placeholders/photo-spotlight.webp",
-    "imageAlt": "Silhouettes beneath a golden spotlight (fictional sample image)",
-    "featured": true
+    "id": "fall-2023-0921",
+    "title": "Hispanic Heritage Celebration",
+    "semester": "Fall 2023",
+    "date": "2023-09-21",
+    "image": "placeholders/photo-pending.svg",
+    "imageAlt": "Event photo placeholder"
   },
   {
-    "id": "spring-2024-02",
-    "title": "Shared Laughter",
-    "semester": "Spring 2024",
-    "image": "placeholders/photo-board-games.webp",
-    "imageAlt": "Friends playing a board game around a table (fictional sample image)"
+    "id": "fall-2023-0922",
+    "title": "Milkshakes & Minigolf",
+    "semester": "Fall 2023",
+    "date": "2023-09-22",
+    "image": "placeholders/photo-pending.svg",
+    "imageAlt": "Event photo placeholder"
   },
   {
-    "id": "spring-2024-03",
-    "title": "Thank You for Showing Up",
-    "semester": "Spring 2024",
-    "image": "placeholders/photo-letter.webp",
-    "imageAlt": "A sealed gold envelope on a wooden desk (fictional sample image)"
+    "id": "fall-2023-0923",
+    "title": "dRAHg Workshop",
+    "semester": "Fall 2023",
+    "date": "2023-09-23",
+    "image": "placeholders/photo-pending.svg",
+    "imageAlt": "Event photo placeholder"
   },
   {
-    "id": "spring-2024-04",
-    "title": "Building What Comes Next",
-    "semester": "Spring 2024",
-    "image": "placeholders/photo-sunrise.webp",
-    "imageAlt": "Sunrise over a campus courtyard (fictional sample image)"
+    "id": "fall-2023-0928",
+    "title": "Career Extravaganza: Prep for the Fairs!",
+    "semester": "Fall 2023",
+    "date": "2023-09-28",
+    "image": "placeholders/photo-pending.svg",
+    "imageAlt": "Event photo placeholder"
   },
   {
-    "id": "spring-2024-05",
-    "title": "Light the Room",
-    "semester": "Spring 2024",
-    "image": "placeholders/photo-concert.webp",
-    "imageAlt": "Audience silhouettes beneath blue stage lights (fictional sample image)"
+    "id": "fall-2023-0929",
+    "title": "Family Weekend Open Mic Night & Talent Show",
+    "semester": "Fall 2023",
+    "date": "2023-09-29",
+    "image": "placeholders/photo-pending.svg",
+    "imageAlt": "Event photo placeholder"
   },
   {
-    "id": "spring-2024-06",
-    "title": "A Little Glitter",
-    "semester": "Spring 2024",
-    "image": "placeholders/photo-craft-night.webp",
-    "imageAlt": "An overhead view of a group making paper crafts (fictional sample image)"
+    "id": "fall-2023-0930",
+    "title": "Fall Comedy Show",
+    "semester": "Fall 2023",
+    "date": "2023-09-30",
+    "image": "placeholders/photo-pending.svg",
+    "imageAlt": "Event photo placeholder"
   },
   {
-    "id": "fall-2024-01",
-    "title": "A Tradition Takes Shape",
-    "semester": "Fall 2024",
-    "image": "placeholders/photo-stage.webp",
-    "imageAlt": "An empty theater with amber curtains (fictional sample image)"
+    "id": "fall-2023-1005",
+    "title": "Throwback Thursday: RAH Takes the 90s",
+    "semester": "Fall 2023",
+    "date": "2023-10-05",
+    "image": "placeholders/photo-pending.svg",
+    "imageAlt": "Event photo placeholder"
   },
   {
-    "id": "fall-2024-02",
-    "title": "The People Beside You",
-    "semester": "Fall 2024",
-    "image": "placeholders/photo-team.webp",
-    "imageAlt": "Student volunteers talking in a warmly lit lobby (fictional sample image)",
-    "featured": true
+    "id": "fall-2023-1006",
+    "title": "Hip Hop & RAH & B Night",
+    "semester": "Fall 2023",
+    "date": "2023-10-06",
+    "image": "placeholders/photo-pending.svg",
+    "imageAlt": "Event photo placeholder"
   },
   {
-    "id": "fall-2024-03",
-    "title": "Making the Magic",
-    "semester": "Fall 2024",
-    "image": "placeholders/photo-backstage.webp",
-    "imageAlt": "Hands coiling cables on a backstage worktable (fictional sample image)"
+    "id": "fall-2023-1007",
+    "title": "Navratri Night",
+    "semester": "Fall 2023",
+    "date": "2023-10-07",
+    "image": "placeholders/photo-pending.svg",
+    "imageAlt": "Event photo placeholder"
   },
   {
-    "id": "fall-2024-04",
-    "title": "Gold in the Air",
-    "semester": "Fall 2024",
-    "image": "placeholders/photo-concert.webp",
-    "imageAlt": "Audience silhouettes beneath blue stage lights (fictional sample image)",
-    "featured": true
+    "id": "fall-2023-1012",
+    "title": "Homecoming: Lip Sync Competition",
+    "semester": "Fall 2023",
+    "date": "2023-10-12",
+    "image": "placeholders/photo-pending.svg",
+    "imageAlt": "Event photo placeholder"
   },
   {
-    "id": "fall-2024-05",
-    "title": "The Good Kind of Chaos",
-    "semester": "Fall 2024",
-    "image": "placeholders/photo-board-games.webp",
-    "imageAlt": "Friends playing a board game around a table (fictional sample image)"
+    "id": "fall-2023-1013",
+    "title": "Homecoming Harvest Festival",
+    "semester": "Fall 2023",
+    "date": "2023-10-13",
+    "image": "placeholders/photo-pending.svg",
+    "imageAlt": "Event photo placeholder"
   },
   {
-    "id": "fall-2024-06",
-    "title": "Passing the Light",
-    "semester": "Fall 2024",
-    "image": "placeholders/photo-spotlight.webp",
-    "imageAlt": "Silhouettes beneath a golden spotlight (fictional sample image)"
+    "id": "fall-2023-1014",
+    "title": "Homecoming: #RowanPROUD $1,000 Bingo",
+    "semester": "Fall 2023",
+    "date": "2023-10-14",
+    "image": "placeholders/photo-pending.svg",
+    "imageAlt": "Event photo placeholder"
   },
   {
-    "id": "spring-2025-01",
-    "title": "Leading with Care",
-    "semester": "Spring 2025",
-    "image": "placeholders/photo-spotlight.webp",
-    "imageAlt": "Silhouettes beneath a golden spotlight (fictional sample image)",
-    "featured": true
+    "id": "fall-2023-1019",
+    "title": "Accessibility & Inclusion Open Mic Night",
+    "semester": "Fall 2023",
+    "date": "2023-10-19",
+    "image": "placeholders/photo-pending.svg",
+    "imageAlt": "Event photo placeholder"
   },
   {
-    "id": "spring-2025-02",
-    "title": "The Little Moments",
-    "semester": "Spring 2025",
-    "image": "placeholders/photo-camera.webp",
-    "imageAlt": "An instant camera beside a few prints (fictional sample image)"
+    "id": "fall-2023-1020",
+    "title": "EuphoRiAH Glow Night",
+    "semester": "Fall 2023",
+    "date": "2023-10-20",
+    "image": "placeholders/photo-pending.svg",
+    "imageAlt": "Event photo placeholder"
   },
   {
-    "id": "spring-2025-03",
-    "title": "A Note of Gratitude",
-    "semester": "Spring 2025",
-    "image": "placeholders/photo-letter.webp",
-    "imageAlt": "A sealed gold envelope on a wooden desk (fictional sample image)"
+    "id": "fall-2023-1021",
+    "title": "Cards Against Humanity Hypnotist Show",
+    "semester": "Fall 2023",
+    "date": "2023-10-21",
+    "image": "placeholders/photo-pending.svg",
+    "imageAlt": "Event photo placeholder"
   },
   {
-    "id": "spring-2025-04",
-    "title": "Toward the Horizon",
-    "semester": "Spring 2025",
-    "image": "placeholders/photo-sunrise.webp",
-    "imageAlt": "Sunrise over a campus courtyard (fictional sample image)"
+    "id": "fall-2023-1026",
+    "title": "RAHloween Weekend: Haunted Escape Room",
+    "semester": "Fall 2023",
+    "date": "2023-10-26",
+    "image": "placeholders/photo-pending.svg",
+    "imageAlt": "Event photo placeholder"
   },
   {
-    "id": "spring-2025-05",
-    "title": "Saving a Seat",
-    "semester": "Spring 2025",
-    "image": "placeholders/photo-team.webp",
-    "imageAlt": "Student volunteers talking in a warmly lit lobby (fictional sample image)"
+    "id": "fall-2023-1027",
+    "title": "RAHloween Weekend: Classic Halloween",
+    "semester": "Fall 2023",
+    "date": "2023-10-27",
+    "image": "placeholders/photo-pending.svg",
+    "imageAlt": "Event photo placeholder"
   },
   {
-    "id": "spring-2025-06",
-    "title": "Under the Lights",
-    "semester": "Spring 2025",
-    "image": "placeholders/photo-string-lights.webp",
-    "imageAlt": "An outdoor gathering under string lights (fictional sample image)"
+    "id": "fall-2023-1028",
+    "title": "RAHloween Weekend: RAH's Declassified",
+    "semester": "Fall 2023",
+    "date": "2023-10-28",
+    "image": "placeholders/photo-pending.svg",
+    "imageAlt": "Event photo placeholder"
   },
   {
-    "id": "fall-2025-01",
-    "title": "Another Beginning",
-    "semester": "Fall 2025",
-    "image": "placeholders/photo-stage.webp",
-    "imageAlt": "An empty theater with amber curtains (fictional sample image)"
+    "id": "fall-2023-1102",
+    "title": "Midnight Madness",
+    "semester": "Fall 2023",
+    "date": "2023-11-02",
+    "image": "placeholders/photo-pending.svg",
+    "imageAlt": "Event photo placeholder"
   },
   {
-    "id": "fall-2025-02",
-    "title": "Together, Again",
-    "semester": "Fall 2025",
-    "image": "placeholders/photo-team.webp",
-    "imageAlt": "Student volunteers talking in a warmly lit lobby (fictional sample image)",
-    "featured": true
+    "id": "fall-2023-1103",
+    "title": "Philly Weekend: RAHlidelphia Live",
+    "semester": "Fall 2023",
+    "date": "2023-11-03",
+    "image": "placeholders/photo-pending.svg",
+    "imageAlt": "Event photo placeholder"
   },
   {
-    "id": "fall-2025-03",
-    "title": "Five Minutes to Doors",
-    "semester": "Fall 2025",
-    "image": "placeholders/photo-backstage.webp",
-    "imageAlt": "Hands coiling cables on a backstage worktable (fictional sample image)"
+    "id": "fall-2023-1104",
+    "title": "Philly Weekend: City of bRAHtherly Love",
+    "semester": "Fall 2023",
+    "date": "2023-11-04",
+    "image": "placeholders/photo-pending.svg",
+    "imageAlt": "Event photo placeholder"
   },
   {
-    "id": "fall-2025-04",
-    "title": "The Room Lit Up",
-    "semester": "Fall 2025",
-    "image": "placeholders/photo-string-lights.webp",
-    "imageAlt": "An outdoor gathering under string lights (fictional sample image)",
-    "featured": true
+    "id": "fall-2023-1109",
+    "title": "Improv Night",
+    "semester": "Fall 2023",
+    "date": "2023-11-09",
+    "image": "placeholders/photo-pending.svg",
+    "imageAlt": "Event photo placeholder"
   },
   {
-    "id": "fall-2025-05",
-    "title": "A Keepsake in the Making",
-    "semester": "Fall 2025",
-    "image": "placeholders/photo-camera.webp",
-    "imageAlt": "An instant camera beside a few prints (fictional sample image)"
+    "id": "fall-2023-1110",
+    "title": "Comfy Casino Night",
+    "semester": "Fall 2023",
+    "date": "2023-11-10",
+    "image": "placeholders/photo-pending.svg",
+    "imageAlt": "Event photo placeholder"
   },
   {
-    "id": "fall-2025-06",
-    "title": "Turning the Page",
-    "semester": "Fall 2025",
-    "image": "placeholders/photo-sunrise.webp",
-    "imageAlt": "Sunrise over a campus courtyard (fictional sample image)"
+    "id": "fall-2023-1111",
+    "title": "$1,000 Stars & Stripes Bingo",
+    "semester": "Fall 2023",
+    "date": "2023-11-11",
+    "image": "placeholders/photo-pending.svg",
+    "imageAlt": "Event photo placeholder"
   },
   {
-    "id": "spring-2026-01",
-    "title": "Impact That Carries Forward",
-    "semester": "Spring 2026",
-    "image": "placeholders/photo-spotlight.webp",
-    "imageAlt": "Silhouettes beneath a golden spotlight (fictional sample image)",
-    "featured": true
+    "id": "fall-2023-1116",
+    "title": "Creativity and Open Mic Night",
+    "semester": "Fall 2023",
+    "date": "2023-11-16",
+    "image": "placeholders/photo-pending.svg",
+    "imageAlt": "Event photo placeholder"
   },
   {
-    "id": "spring-2026-02",
-    "title": "Keep This One Close",
-    "semester": "Spring 2026",
-    "image": "placeholders/photo-camera.webp",
-    "imageAlt": "An instant camera beside a few prints (fictional sample image)"
+    "id": "fall-2023-1117",
+    "title": "Shoujo vs. Shounen Anime Night",
+    "semester": "Fall 2023",
+    "date": "2023-11-17",
+    "image": "placeholders/photo-pending.svg",
+    "imageAlt": "Event photo placeholder"
   },
   {
-    "id": "spring-2026-03",
-    "title": "Words We Wanted You to Have",
-    "semester": "Spring 2026",
-    "image": "placeholders/photo-letter.webp",
-    "imageAlt": "A sealed gold envelope on a wooden desk (fictional sample image)"
+    "id": "fall-2023-1118",
+    "title": "RAHcade",
+    "semester": "Fall 2023",
+    "date": "2023-11-18",
+    "image": "placeholders/photo-pending.svg",
+    "imageAlt": "Event photo placeholder"
   },
   {
-    "id": "spring-2026-04",
-    "title": "What You Set in Motion",
-    "semester": "Spring 2026",
-    "image": "placeholders/photo-sunrise.webp",
-    "imageAlt": "Sunrise over a campus courtyard (fictional sample image)",
-    "featured": true
+    "id": "fall-2023-1130",
+    "title": "RAHcapella",
+    "semester": "Fall 2023",
+    "date": "2023-11-30",
+    "image": "placeholders/photo-pending.svg",
+    "imageAlt": "Event photo placeholder"
   },
   {
-    "id": "spring-2026-05",
-    "title": "The Setup Crew",
-    "semester": "Spring 2026",
-    "image": "placeholders/photo-backstage.webp",
-    "imageAlt": "Hands coiling cables on a backstage worktable (fictional sample image)"
+    "id": "fall-2023-1201",
+    "title": "RAH's Winter Wonderland",
+    "semester": "Fall 2023",
+    "date": "2023-12-01",
+    "image": "placeholders/photo-pending.svg",
+    "imageAlt": "Event photo placeholder"
   },
   {
-    "id": "spring-2026-06",
-    "title": "All Together Now",
-    "semester": "Spring 2026",
-    "image": "placeholders/photo-concert.webp",
-    "imageAlt": "Audience silhouettes beneath blue stage lights (fictional sample image)"
-  },
-  {
-    "id": "fall-2026-01",
-    "title": "Full Circle",
-    "semester": "Fall 2026",
-    "image": "placeholders/photo-camera.webp",
-    "imageAlt": "An instant camera beside a few prints (fictional sample image)",
-    "featured": true
-  },
-  {
-    "id": "fall-2026-02",
-    "title": "A Family Across the Years",
-    "semester": "Fall 2026",
-    "image": "placeholders/photo-team.webp",
-    "imageAlt": "Student volunteers talking in a warmly lit lobby (fictional sample image)",
-    "featured": true
-  },
-  {
-    "id": "fall-2026-03",
-    "title": "For Every Late Night",
-    "semester": "Fall 2026",
-    "image": "placeholders/photo-letter.webp",
-    "imageAlt": "A sealed gold envelope on a wooden desk (fictional sample image)",
-    "featured": true
-  },
-  {
-    "id": "fall-2026-04",
-    "title": "The Next Adventure",
-    "semester": "Fall 2026",
-    "image": "placeholders/photo-sunrise.webp",
-    "imageAlt": "Sunrise over a campus courtyard (fictional sample image)",
-    "featured": true
-  },
-  {
-    "id": "fall-2026-05",
-    "title": "From the Wings",
-    "semester": "Fall 2026",
-    "image": "placeholders/photo-stage.webp",
-    "imageAlt": "An empty theater with amber curtains (fictional sample image)"
-  },
-  {
-    "id": "fall-2026-06",
-    "title": "The Glow That Stays",
-    "semester": "Fall 2026",
-    "image": "placeholders/photo-spotlight.webp",
-    "imageAlt": "Silhouettes beneath a golden spotlight (fictional sample image)"
+    "id": "fall-2023-1202",
+    "title": "Happy RAHlidays",
+    "semester": "Fall 2023",
+    "date": "2023-12-02",
+    "image": "placeholders/photo-pending.svg",
+    "imageAlt": "Event photo placeholder"
   },
   {
     "id": "one-last-memory",

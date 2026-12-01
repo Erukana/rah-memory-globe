@@ -2,6 +2,7 @@ interface PhotoMemory {
   id: string
   title: string
   semester: string
+  date?: string
   image: string
   imageAlt: string
   featured?: boolean

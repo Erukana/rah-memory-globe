@@ -163,6 +163,9 @@ button:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid
 .globe-stage.has-hover canvas { cursor: pointer; }
 .globe-vignette { background: radial-gradient(ellipse at center, transparent 45%, #080d1a66 100%); }
 .globe-loading { position: absolute; z-index: 3; top: 47%; width: 100%; text-align: center; color: var(--cream); }
+.term-empty { align-self: center; justify-self: center; padding: 2rem; text-align: center; }
+.term-empty h2 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(2rem, 5vw, 3rem); font-weight: 400; }
+.term-empty p { margin-top: .45rem; color: #c6bead; }
 .globe-hint { font-size: .8rem; color: #c6bead; }
 .filter-panel label span, .filter-panel p { font-size: .85rem; }
 .filter-panel select {
@@ -181,6 +184,7 @@ button:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid
   position: static; transform: none; align-self: center;
 }
 .is-gallery .experience-title { margin-bottom: .4rem; }
+.is-gallery .term-empty { margin: auto; }
 .is-gallery .filter-panel { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; width: min(100%, 25rem); gap: .85rem; }
 .is-gallery .filter-panel label { margin: 0; }
 .is-gallery .filter-panel p { margin: 0 0 .75rem; }

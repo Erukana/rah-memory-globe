@@ -6,6 +6,7 @@ import { createOfflineServer } from './serve-offline.mjs'
 
 const require = createRequire(import.meta.url)
 const { chromium } = require(process.env.RAH_PLAYWRIGHT_MODULE ?? 'playwright')
+const firstEvent = "RAH Kickoff Weekend: Dec' Your Dorm"
 
 async function serve(directory, prefix = '') {
   const server = await createOfflineServer(directory)
@@ -68,47 +69,53 @@ try {
   assert.equal(await desktop.getByRole('combobox', { name: 'Chapter' }).count(), 0)
   const bounds = await canvas.boundingBox()
   const center = { x: bounds.x + bounds.width / 2, y: bounds.y + bounds.height / 2 }
+
+  const clickedEvent = desktop.locator('dialog.memory-panel[open]')
+  for (const [dx, dy] of [[0,0], [30,25], [-30,25], [25,-30], [-25,-30], [80,0], [-80,0], [0,70], [0,-70]]) {
+    await desktop.mouse.move(center.x + dx, center.y + dy)
+    if (await desktop.locator('.globe-stage').evaluate((el) => el.classList.contains('has-hover'))) {
+      await desktop.mouse.click(center.x + dx, center.y + dy)
+      if (await clickedEvent.isVisible()) break
+      if (await desktop.getByRole('dialog', { name: 'Final tribute' }).isVisible()) {
+        await desktop.keyboard.press('Escape')
+        await desktop.getByRole('dialog', { name: 'Final tribute' }).waitFor({ state: 'hidden' })
+      }
+    }
+  }
+  assert.ok(await clickedEvent.isVisible(), 'pointer should open a photo placeholder tile')
+  await desktop.keyboard.press('Escape')
+  await desktop.getByRole('dialog').waitFor({ state: 'hidden' })
+
   await desktop.mouse.move(center.x, center.y)
   await desktop.mouse.down()
   await desktop.mouse.move(center.x + 110, center.y - 45, { steps: 10 })
   await desktop.mouse.up()
   await desktop.mouse.wheel(0, -140)
-
-  let hovered = false
-  for (const [dx, dy] of [[0,0], [30,25], [-30,25], [25,-30], [-25,-30], [80,0], [-80,0], [0,70], [0,-70]]) {
-    await desktop.mouse.move(center.x + dx, center.y + dy)
-    if (await desktop.locator('.globe-stage').evaluate((el) => el.classList.contains('has-hover'))) {
-      hovered = true
-      break
-    }
-  }
-  assert.ok(hovered, 'pointer should discover a real photo tile')
-  await desktop.mouse.down()
-  await desktop.mouse.up()
-  await desktop.getByRole('dialog').waitFor({ state: 'visible' })
-  await desktop.keyboard.press('Escape')
-  await desktop.getByRole('dialog').waitFor({ state: 'hidden' })
   const semester = desktop.getByRole('combobox', { name: 'Semester' })
   await semester.selectOption('Fall 2024')
-  await desktop.getByText('6 events', { exact: true }).waitFor()
+  await desktop.getByText('Events for this semester will appear here.').waitFor()
+  await canvas.waitFor({ state: 'hidden' })
+  await semester.selectOption('Fall 2023')
+  await desktop.getByText('36 events', { exact: true }).waitFor()
+  await canvas.waitFor()
   await semester.focus()
   await desktop.keyboard.press('Tab')
   const keyboardMemory = desktop.getByRole('button', { name: 'Open first memory' })
   assert.ok(await keyboardMemory.evaluate((element) => element === document.activeElement))
   await desktop.keyboard.press('Enter')
-  const eventPanel = desktop.getByRole('dialog', { name: 'A Tradition Takes Shape' })
+  const eventPanel = desktop.getByRole('dialog', { name: firstEvent })
   await eventPanel.waitFor()
-  assert.equal(await eventPanel.locator('.memory-copy').textContent(), 'A Tradition Takes ShapeFall 2024')
+  assert.equal(await eventPanel.locator('.memory-copy').textContent(), `${firstEvent}Fall 2023`)
   assert.equal(await eventPanel.locator('img').count(), 1)
-  assert.match(await eventPanel.locator('.memory-photo').getAttribute('src'), /\/web-photos\/.+\.webp$/)
+  assert.match(await eventPanel.locator('.memory-photo').getAttribute('src'), /\/placeholders\/photo-pending\.svg$/)
   await desktop.keyboard.press('Escape')
   await desktop.getByRole('dialog').waitFor({ state: 'hidden' })
   assert.ok(await keyboardMemory.evaluate((element) => element === document.activeElement))
   await desktop.getByRole('button', { name: 'Take a Journey' }).click()
-  await desktop.getByRole('dialog', { name: 'The First Night' }).waitFor()
+  await desktop.getByRole('dialog', { name: firstEvent }).waitFor()
   await desktop.getByRole('button', { name: 'Pause tour' }).click()
   await desktop.getByRole('button', { name: 'Skip to next memory' }).click()
-  await desktop.getByRole('dialog', { name: 'A Night to Remember' }).waitFor()
+  await desktop.getByRole('dialog', { name: 'RAH Kickoff Weekend: Ice Cream Social' }).waitFor()
   await desktop.getByRole('button', { name: 'Exit tour' }).click()
   await desktop.getByRole('dialog').waitFor({ state: 'hidden' })
   if (process.env.RAH_SCREENSHOT) {
@@ -144,9 +151,8 @@ try {
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
   assert.notDeepEqual(await mobileCanvas.screenshot(), beforePinch, 'touch pinch should change the rendered globe')
   assert.equal(await mobile.getByRole('button', { name: 'Gallery', exact: true }).count(), 0)
-  await mobile.getByRole('combobox', { name: 'Semester' }).selectOption('Fall 2026')
   await mobile.getByRole('button', { name: 'Open first memory' }).press('Enter')
-  await mobile.getByRole('dialog', { name: 'Full Circle' }).waitFor()
+  await mobile.getByRole('dialog', { name: firstEvent }).waitFor()
   await mobile.getByRole('button', { name: 'Previous', exact: true }).tap()
   await mobile.getByRole('heading', { name: /With Gratitude,.*Your RAH Family/ }).waitFor()
   await mobile.getByRole('button', { name: 'Close tribute' }).tap()
@@ -160,11 +166,10 @@ try {
     await file.locator('.globe-stage canvas').waitFor()
     await file.getByText('Gathering the memories…').waitFor({ state: 'hidden' })
     assert.equal(await file.getByRole('button', { name: 'Gallery', exact: true }).count(), 0)
-    await file.getByRole('combobox', { name: 'Semester' }).selectOption('Fall 2024')
     await file.getByRole('button', { name: 'Open first memory' }).press('Enter')
-    const panel = file.getByRole('dialog', { name: 'A Tradition Takes Shape' })
+    const panel = file.getByRole('dialog', { name: firstEvent })
     await panel.waitFor()
-    assert.equal(await panel.locator('.memory-copy').textContent(), 'A Tradition Takes ShapeFall 2024')
+    assert.equal(await panel.locator('.memory-copy').textContent(), `${firstEvent}Fall 2023`)
     const image = panel.locator('img')
     assert.ok(await image.evaluate((element) => element.complete && element.naturalWidth > 0 && element.src.startsWith('data:')))
   }

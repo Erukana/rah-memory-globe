@@ -1,6 +1,8 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import App from './App'
 
+const firstEvent = "RAH Kickoff Weekend: Dec' Your Dorm"
+
 vi.mock('./utils/globe', async (importOriginal) => ({
   ...await importOriginal<typeof import('./utils/globe')>(),
   supportsWebGL: () => false,
@@ -18,14 +20,20 @@ test('semester filtering opens a photo with only its event title and semester', 
   expect(screen.getByText(/3D globe is unavailable/)).toBeInTheDocument()
   expect(screen.queryByRole('button', { name: /^Gallery$/ })).not.toBeInTheDocument()
   expect(screen.queryByRole('combobox', { name: 'Chapter' })).not.toBeInTheDocument()
-  fireEvent.change(screen.getByRole('combobox', { name: 'Semester' }), { target: { value: 'Fall 2024' } })
-  expect(screen.getByText('6 events', { exact: true })).toBeInTheDocument()
-  fireEvent.click(screen.getByRole('button', { name: /The People Beside You/ }))
-  const panel = screen.getByRole('dialog', { name: 'The People Beside You' })
-  expect(within(panel).getByRole('heading', { name: 'The People Beside You' })).toBeInTheDocument()
-  expect(within(panel).getByText('Fall 2024', { exact: true })).toBeInTheDocument()
+  const semester = screen.getByRole('combobox', { name: 'Semester' })
+  expect(semester).toHaveValue('Fall 2023')
+  expect(screen.getByText('36 events', { exact: true })).toBeInTheDocument()
+  fireEvent.change(semester, { target: { value: 'Fall 2024' } })
+  expect(screen.getByText('Events for this semester will appear here.')).toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: /Dec' Your Dorm/ })).not.toBeInTheDocument()
+  fireEvent.change(semester, { target: { value: 'Fall 2023' } })
+  fireEvent.click(screen.getByRole('button', { name: /Dec' Your Dorm/ }))
+  const panel = screen.getByRole('dialog', { name: firstEvent })
+  expect(within(panel).getByRole('heading', { name: firstEvent })).toBeInTheDocument()
+  expect(within(panel).getByText('Fall 2023', { exact: true })).toBeInTheDocument()
   expect(within(panel).getAllByRole('img')).toHaveLength(1)
-  expect(panel.querySelector('.memory-copy')?.textContent).toBe('The People Beside YouFall 2024')
+  expect(within(panel).getByRole('img')).toHaveAttribute('src', expect.stringContaining('photo-pending.svg'))
+  expect(panel.querySelector('.memory-copy')?.textContent).toBe(`${firstEvent}Fall 2023`)
   expect(panel.querySelector('audio, video, blockquote')).toBeNull()
   expect(within(panel).getByRole('button', { name: /^Next$/ })).toBeInTheDocument()
   fireEvent.click(within(panel).getByRole('button', { name: 'Close memory' }))
@@ -35,11 +43,11 @@ test('semester filtering opens a photo with only its event title and semester', 
 test('the guided journey can be paused, advanced and exited in the fallback', async () => {
   await explore()
   fireEvent.click(screen.getByRole('button', { name: 'Take a Journey' }))
-  expect(screen.getByRole('dialog', { name: 'The First Night' })).toBeInTheDocument()
+  expect(screen.getByRole('dialog', { name: firstEvent })).toBeInTheDocument()
   fireEvent.click(screen.getByRole('button', { name: 'Pause tour' }))
   expect(screen.getByRole('button', { name: 'Resume tour' })).toBeInTheDocument()
   fireEvent.click(screen.getByRole('button', { name: 'Skip to next memory' }))
-  expect(screen.getByRole('dialog', { name: 'A Night to Remember' })).toBeInTheDocument()
+  expect(screen.getByRole('dialog', { name: 'RAH Kickoff Weekend: Ice Cream Social' })).toBeInTheDocument()
   fireEvent.click(screen.getByRole('button', { name: 'Exit tour' }))
   await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
 })

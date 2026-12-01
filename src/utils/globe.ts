@@ -25,7 +25,7 @@ export function assetUrl(path: string): string {
 }
 
 export function filterMemories(memories: Memory[], semester: string): Memory[] {
-  return semester === 'All semesters' ? memories : memories.filter((memory) => memory.semester === semester)
+  return memories.filter((memory) => memory.semester === semester && !memory.tribute)
 }
 
 export function supportsWebGL(): boolean {

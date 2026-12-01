@@ -7,7 +7,6 @@ import { assetUrl, fibonacciSphere } from '../utils/globe'
 
 interface MemoryGlobeProps {
   memories: Memory[]
-  activeIds: Set<string>
   selectedId?: string
   paused: boolean
   reducedMotion: boolean
@@ -20,7 +19,6 @@ interface TileProps {
   memory: Memory
   position: [number, number, number]
   index: number
-  active: boolean
   selected: boolean
   reducedMotion: boolean
   assembled: boolean
@@ -29,7 +27,7 @@ interface TileProps {
   onSelect: (memory: Memory) => void
 }
 
-function MemoryTile({ memory, position, index, active, selected, reducedMotion, assembled, tileWidth, onHover, onSelect }: TileProps) {
+function MemoryTile({ memory, position, index, selected, reducedMotion, assembled, tileWidth, onHover, onSelect }: TileProps) {
   const group = useRef<THREE.Group>(null)
   const target = useMemo(() => new THREE.Vector3(...position), [position])
   const start = useMemo(() => {
@@ -41,7 +39,6 @@ function MemoryTile({ memory, position, index, active, selected, reducedMotion, 
     return direction.multiplyScalar(11 + (index % 5))
   }, [index])
   const [hovered, setHovered] = useState(false)
-  const opacity = active ? 1 : 0.12
   const quaternion = useMemo(() => {
     const matrix = new THREE.Matrix4().lookAt(target, new THREE.Vector3(), new THREE.Vector3(0, 1, 0))
     return new THREE.Quaternion().setFromRotationMatrix(matrix)
@@ -55,7 +52,7 @@ function MemoryTile({ memory, position, index, active, selected, reducedMotion, 
     if (selected) destination.multiplyScalar(1.08)
     const factor = reducedMotion ? 1 : 1 - Math.exp(-delta * (2.3 + (index % 7) * 0.18))
     group.current.position.lerp(destination, factor)
-    const desiredScale = selected ? 1.25 : hovered && active ? 1.10 : active ? 1 : 0.94
+    const desiredScale = selected ? 1.25 : hovered ? 1.10 : 1
     group.current.scale.lerp(scale.setScalar(desiredScale), factor)
   })
 
@@ -65,17 +62,15 @@ function MemoryTile({ memory, position, index, active, selected, reducedMotion, 
       position={reducedMotion ? target : start}
       quaternion={quaternion}
       onClick={(event) => {
-        if (active && event.delta < 6) {
+        if (event.delta < 6) {
           event.stopPropagation()
           onSelect(memory)
         }
       }}
       onPointerEnter={(event) => {
         event.stopPropagation()
-        if (active) {
-          setHovered(true)
-          onHover(memory.title)
-        }
+        setHovered(true)
+        onHover(memory.title)
       }}
       onPointerLeave={() => {
         setHovered(false)
@@ -87,7 +82,7 @@ function MemoryTile({ memory, position, index, active, selected, reducedMotion, 
         <meshBasicMaterial
           color={memory.tribute || selected ? '#ffcc00' : '#d4af37'}
           transparent
-          opacity={selected || memory.tribute ? opacity : opacity * 0.62}
+          opacity={selected || memory.tribute ? 1 : 0.62}
           toneMapped={false}
         />
       </mesh>
@@ -95,14 +90,13 @@ function MemoryTile({ memory, position, index, active, selected, reducedMotion, 
         url={assetUrl(memory.image)}
         scale={[tileWidth, tileWidth * 0.72]}
         transparent
-        opacity={opacity}
         toneMapped={false}
       />
     </group>
   )
 }
 
-function GlobeScene({ memories, activeIds, selectedId, paused, reducedMotion, assembled, onSelect, onInteractionChange, onHover }: MemoryGlobeProps & { onHover: (title?: string) => void }) {
+function GlobeScene({ memories, selectedId, paused, reducedMotion, assembled, onSelect, onInteractionChange, onHover }: MemoryGlobeProps & { onHover: (title?: string) => void }) {
   const positions = useMemo(() => fibonacciSphere(memories.length), [memories.length])
   const resumeTimer = useRef<number | undefined>(undefined)
   const globe = useRef<THREE.Group>(null)
@@ -184,7 +178,6 @@ function GlobeScene({ memories, activeIds, selectedId, paused, reducedMotion, as
             memory={memory}
             index={index}
             position={positions[index]}
-            active={activeIds.has(memory.id)}
             selected={selectedId === memory.id}
             reducedMotion={reducedMotion}
             assembled={assembled}
@@ -217,15 +210,16 @@ function GlobeScene({ memories, activeIds, selectedId, paused, reducedMotion, as
 
 export function MemoryGlobe(props: MemoryGlobeProps) {
   const [hovered, setHovered] = useState<string>()
+  const hoverTitle = props.memories.some((memory) => memory.title === hovered) ? hovered : undefined
   return (
-    <section className={hovered ? 'globe-stage has-hover' : 'globe-stage'} aria-label="Interactive three-dimensional memory globe">
+    <section className={hoverTitle ? 'globe-stage has-hover' : 'globe-stage'} aria-label="Interactive three-dimensional memory globe">
       <Suspense fallback={<p className="globe-loading" role="status">Gathering the memories…</p>}>
         <Canvas camera={{ position: [0, 0, 13.5], fov: 43 }} dpr={[1, 1.5]} gl={{ antialias: true, alpha: true }}>
           <GlobeScene {...props} onHover={setHovered} />
         </Canvas>
       </Suspense>
       <div className="globe-vignette" aria-hidden="true" />
-      <p className="globe-hint">{hovered ?? 'Drag to turn · Scroll or pinch to zoom'}</p>
+      <p className="globe-hint">{hoverTitle ?? 'Drag to turn · Scroll or pinch to zoom'}</p>
     </section>
   )
 }

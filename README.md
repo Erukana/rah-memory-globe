@@ -11,7 +11,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open the local address printed by Vite. Use **Skip introduction** to go straight to the cover, then **Explore Your World** to enter. Drag the photo globe to turn it and scroll or pinch to zoom. Choose **Gallery** for a keyboard-accessible list of the same memories. Use **Pause motion** to stop ambient motion. The intro and tribute honor the browser’s reduced-motion setting.
+Open the local address printed by Vite. Use **Skip introduction** to go straight to the cover, then **Explore Your World** to enter. Drag the photo globe to turn it and scroll or pinch to zoom. With a keyboard, Tab to **Open first memory**, then use **Previous** and **Next** in the memory panel. If 3D is unavailable, a 2D fallback opens automatically. Use **Pause motion** to stop ambient motion. The intro and tribute honor the browser’s reduced-motion setting.
 
 ## Edit the memories
 
@@ -25,7 +25,7 @@ Open the local address printed by Vite. Use **Skip introduction** to go straight
 1. Copy an approved photo to `public/memories/<semester>/`. Use WebP or JPEG. Around 1,000 px on the long edge is a good starting point. Choose a crop that keeps important faces away from the edges.
 2. Duplicate an entry in `memories.json`. Give it a unique `id` and adjust its `title`, `semester`, `date`, `category`, `description`, `contributor`, and `appreciation`. Use a matching semester and category from `config.json`.
 3. Set `image` to a path such as `memories/fall-2023/approved-photo.webp`. Paths start inside `public` and use forward slashes. Describe the photo in `imageAlt`.
-4. Set `featured` to `true` to include the memory in the guided journey. The tour follows the order of the featured entries in the file. Remove an entry to remove its tile. Review both the gallery and the globe before removing an asset shared by several entries.
+4. Set `featured` to `true` to include the memory in the guided journey. The tour follows the order of the featured entries in the file. Remove an entry to remove its tile. Check for other entries that use the same asset before deleting the file.
 5. Add `audio` or `video` for local player controls. Add `transcript` for audio and a WebVTT path in `captions` for video. Use an MP4 with H.264 video for broad playback compatibility. The audio and video players require a visitor to start playback.
 6. Keep one record with `"tribute": true`. Its optional `video`, `captions`, and `transcript` appear in **One Last Memory**.
 

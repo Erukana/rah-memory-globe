@@ -3,7 +3,7 @@ A World of Memories — offline keepsake
 Extract the ZIP to a folder or USB drive. Double-click
 "A World of Memories.html" to open the keepsake in a web browser.
 Chrome was used to verify the file. It needs no installed software
-beyond a browser. The gallery is available if WebGL 2 is unavailable.
+beyond a browser. A 2D fallback opens automatically if WebGL 2 is unavailable.
 
 Alternative launch method for browsers that restrict local HTML files:
 Open Terminal in this folder on a computer with Node.js 22 or newer.

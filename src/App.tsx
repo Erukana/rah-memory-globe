@@ -2,8 +2,6 @@ import { AnimatePresence, motion, MotionConfig, useReducedMotion } from 'framer-
 import {
   CirclePause,
   CirclePlay,
-  GalleryHorizontalEnd,
-  Globe2,
   Pause,
   Play,
   RotateCcw,
@@ -37,7 +35,6 @@ function App() {
   const [selectedId, setSelectedId] = useState<string>()
   const [category, setCategory] = useState('All memories')
   const [semester, setSemester] = useState('All semesters')
-  const [view, setView] = useState<'globe' | 'gallery'>('globe')
   const [motionPaused, setMotionPaused] = useState(false)
   const [interacting, setInteracting] = useState(false)
   const [tributeOpen, setTributeOpen] = useState(false)
@@ -57,10 +54,6 @@ function App() {
   const tourMemories = useMemo(() => memories.filter((memory) => memory.featured && !memory.tribute), [])
   const selectedMemory = tourActive ? tourMemories[tourIndex] : memories.find((memory) => memory.id === selectedId)
   const revealGlobe = useCallback(() => setAssembled(true), [])
-
-  useEffect(() => {
-    if (!webglAvailable) setView('gallery')
-  }, [webglAvailable])
 
   const selectMemory = useCallback((memory: Memory) => {
     setExploredIds((current) => current.has(memory.id) ? current : new Set(current).add(memory.id))
@@ -98,7 +91,6 @@ function App() {
   }, [reducedMotion, tourActive, tourIndex, tourMemories.length, tourPaused])
 
   function startTour() {
-    setView(webglAvailable ? 'globe' : 'gallery')
     setCategory('All memories')
     setSemester('All semesters')
     setTourIndex(0)
@@ -145,7 +137,7 @@ function App() {
       </header>
 
       <main id="main-content">
-        <section className={view === 'gallery' ? 'experience is-gallery' : 'experience'} aria-label="Memory globe experience">
+        <section className={webglAvailable ? 'experience' : 'experience is-gallery'} aria-label="Memory globe experience">
           <div className="experience-title">
             <p className="eyebrow">Celebrating {config.recipient}</p>
             <h1>{config.title}</h1>
@@ -169,33 +161,31 @@ function App() {
             <p role="status">{activeMemories.length} {activeMemories.length === 1 ? 'memory' : 'memories'}</p>
           </div>
 
-          <div className="view-switcher" role="group" aria-label="Choose memory view">
-            <button type="button" aria-pressed={view === 'globe'} className={view === 'globe' ? 'active' : ''} onClick={() => setView('globe')} disabled={!webglAvailable}>
-              <Globe2 size={17} /> 3D globe
-            </button>
-            <button type="button" aria-pressed={view === 'gallery'} className={view === 'gallery' ? 'active' : ''} onClick={() => setView('gallery')}>
-              <GalleryHorizontalEnd size={17} /> Gallery
-            </button>
-          </div>
-
-          {view === 'globe' && webglAvailable ? (
-            <GlobeBoundary onUnavailable={() => setWebglAvailable(false)}>
-              <Suspense fallback={<p className="globe-loading" role="status">Gathering the memories…</p>}>
-                <MemoryGlobe
-                  memories={memories}
-                  activeIds={activeIds}
-                  selectedId={selectedMemory?.id}
-                  paused={motionPaused || interacting || tourPaused || tributeOpen}
-                  reducedMotion={reducedMotion}
-                  assembled={assembled}
-                  onSelect={selectMemory}
-                  onInteractionChange={setInteracting}
-                />
-              </Suspense>
-            </GlobeBoundary>
+          {webglAvailable ? (
+            <>
+              <GlobeBoundary onUnavailable={() => setWebglAvailable(false)}>
+                <Suspense fallback={<p className="globe-loading" role="status">Gathering the memories…</p>}>
+                  <MemoryGlobe
+                    memories={memories}
+                    activeIds={activeIds}
+                    selectedId={selectedMemory?.id}
+                    paused={motionPaused || interacting || tourPaused || tributeOpen}
+                    reducedMotion={reducedMotion}
+                    assembled={assembled}
+                    onSelect={selectMemory}
+                    onInteractionChange={setInteracting}
+                  />
+                </Suspense>
+              </GlobeBoundary>
+              {activeMemories.length > 0 && (
+                <button className="keyboard-memories" type="button" onClick={() => selectMemory(activeMemories[0])}>
+                  Open first memory
+                </button>
+              )}
+            </>
           ) : (
             <div className="gallery-view-wrap">
-              {!webglAvailable && <p className="webgl-note">The 3D globe is unavailable in this browser, so the accessible gallery is shown instead.</p>}
+              <p className="webgl-note">The 3D globe is unavailable in this browser, so the accessible gallery is shown instead.</p>
               <MemoryGallery memories={activeMemories} onSelect={selectMemory} />
             </div>
           )}
@@ -219,10 +209,6 @@ function App() {
 
         <StaffMessages messages={messages} />
 
-        {view === 'globe' && (
-          <MemoryGallery memories={activeMemories} onSelect={selectMemory} />
-        )}
-
         <footer className="site-footer">
           <span className="footer-star" aria-hidden="true">✦</span>
           <h2>You helped create this world.<br />Now it’s yours to explore.</h2>
@@ -235,7 +221,7 @@ function App() {
         onClose={tourActive ? exitTour : () => setSelectedId(undefined)}
         onPrevious={() => navigateMemory(-1)}
         onNext={() => navigateMemory(1)}
-        tourControls={tourActive && (
+        tourControls={tourActive ? (
           <div className="tour-controls" aria-label="Guided journey controls">
             <div><span>Guided journey</span><strong>{tourIndex + 1} of {tourMemories.length}</strong></div>
             <button type="button" onClick={() => setTourPaused((value) => !value)} aria-label={tourPaused ? 'Resume tour' : 'Pause tour'}>
@@ -244,7 +230,7 @@ function App() {
             <button type="button" onClick={advanceTour} aria-label={tourIndex === tourMemories.length - 1 ? 'Open final tribute' : 'Skip to next memory'}><SkipForward /></button>
             <button type="button" onClick={exitTour} aria-label="Exit tour"><X /></button>
           </div>
-        )}
+        ) : undefined}
       />
 
       <AnimatePresence>

@@ -35,8 +35,8 @@ export function Introduction({ config, reducedMotion, onComplete, onReveal }: In
         <SkipForward size={17} /> Skip introduction
       </button>
       <div className="intro-orbit" aria-hidden="true"><span /><span /><span /></div>
-      <AnimatePresence mode="wait">
-        {!ready ? (
+      {!ready ? (
+        <AnimatePresence mode="wait">
           <motion.p
             key={index}
             className="intro-line"
@@ -47,23 +47,22 @@ export function Introduction({ config, reducedMotion, onComplete, onReveal }: In
           >
             {config.introLines[index]}
           </motion.p>
-        ) : (
-          <motion.div
-            key="title"
-            className="intro-title"
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.1 }}
-          >
-            <p className="eyebrow">A farewell keepsake</p>
-            <h1>{config.title}</h1>
-            <p className="intro-subtitle">{config.subtitle}</p>
-            <p>{config.role}</p>
-            <p className="intro-dates">{config.dateRange}</p>
-            <button className="gold-button" type="button" onClick={onComplete}>Explore Your World</button>
-          </motion.div>
-        )}
-      </AnimatePresence>
+        </AnimatePresence>
+      ) : (
+        <motion.div
+          className="intro-title"
+          initial={{ opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.1 }}
+        >
+          <p className="eyebrow">A farewell keepsake</p>
+          <h1>{config.title}</h1>
+          <p className="intro-subtitle">{config.subtitle}</p>
+          <p>{config.role}</p>
+          <p className="intro-dates">{config.dateRange}</p>
+          <button className="gold-button" type="button" onClick={onComplete}>Explore Your World</button>
+        </motion.div>
+      )}
     </ExperienceDialog>
   )
 }

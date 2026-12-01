@@ -16,17 +16,19 @@ async function explore() {
 test('the WebGL fallback applies both filters and opens a memory', async () => {
   await explore()
   expect(screen.getByText(/3D globe is unavailable/)).toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: /^Gallery$/ })).not.toBeInTheDocument()
   fireEvent.change(screen.getByRole('combobox', { name: 'Chapter' }), { target: { value: 'The RAH Family' } })
   fireEvent.change(screen.getByRole('combobox', { name: 'Semester' }), { target: { value: 'Fall 2024' } })
   expect(screen.getByText('1 memory', { exact: true })).toBeInTheDocument()
   fireEvent.click(screen.getByRole('button', { name: /The People Beside You/ }))
   const panel = screen.getByRole('dialog', { name: 'The People Beside You' })
   expect(within(panel).getByRole('heading', { name: 'The People Beside You' })).toBeInTheDocument()
+  expect(within(panel).getByRole('button', { name: /^Next$/ })).toBeInTheDocument()
   fireEvent.click(within(panel).getByRole('button', { name: 'Close memory' }))
   await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
 })
 
-test('the guided journey can be paused, advanced and exited in gallery mode', async () => {
+test('the guided journey can be paused, advanced and exited in the fallback', async () => {
   await explore()
   fireEvent.click(screen.getByRole('button', { name: 'Take a Journey' }))
   expect(screen.getByRole('dialog', { name: 'The First Chapter' })).toBeInTheDocument()

@@ -18,7 +18,7 @@ export function MemoryGallery({ memories, onSelect }: { memories: Memory[]; onSe
             <span className="gallery-card-copy">
               <small>{memory.semester}</small>
               <strong>{memory.title}</strong>
-              <EventDate date={memory.date} />
+              <EventDate date={memory.date} endDate={memory.endDate} />
             </span>
           </button>
         ))}

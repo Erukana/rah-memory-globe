@@ -12,6 +12,5 @@ Run "node serve-offline.mjs", then open http://127.0.0.1:4173/.
 Press Ctrl+C in Terminal when finished. If port 4173 is busy, set
 RAH_OFFLINE_PORT to another port before launching.
 
-This copy includes the Fall 2023 event list with photo placeholders.
-Add the approved event photos and the other semester lists in the project,
-then rebuild the personalized copy.
+The Fall 2026 photos included at build time travel with this copy.
+Events without a bundled photo use a placeholder.

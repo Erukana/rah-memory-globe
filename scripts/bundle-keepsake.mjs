@@ -1,5 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises'
 import { extname, resolve, sep } from 'node:path'
+import { availableLocalPhoto } from './local-photos.ts'
 
 const buildDir = resolve('dist-keepsake')
 const publicDir = resolve('public')
@@ -11,9 +12,10 @@ const types = {
 }
 
 const records = JSON.parse(await readFile('src/data/memories.json', 'utf8'))
-const assets = new Set(records.flatMap(({ image, tribute, audio, video, captions }) =>
-  (tribute ? [image, audio, video, captions] : [image]).filter(Boolean),
-))
+const assets = new Set(records.flatMap(({ image, localImage, tribute, audio, video, captions }) => {
+  const photo = availableLocalPhoto(publicDir, localImage) ?? image
+  return (tribute ? [photo, audio, video, captions] : [photo]).filter(Boolean)
+}))
 const embedded = {}
 for (const name of assets) {
   const file = resolve(publicDir, name)

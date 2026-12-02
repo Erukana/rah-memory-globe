@@ -1,8 +1,9 @@
 import { readFile } from 'node:fs/promises'
 import { extname, resolve } from 'node:path'
 import sharp from 'sharp'
-import { normalizePath, type Plugin } from 'vite'
+import type { Plugin } from 'vite'
 import type { Memory } from '../src/types/memory'
+import { availableLocalPhoto } from './local-photos'
 import { forWeb, usbOnly } from './web-media'
 
 const contentModule = 'virtual:rah-content'
@@ -24,8 +25,15 @@ export function rahContent(pagesBuild: boolean): Plugin {
     },
     async load(id) {
       if (id !== resolvedModule) return
+      const source = resolve(root, memoriesFile)
+      this.addWatchFile(source)
+      const records: Memory[] = JSON.parse(await readFile(source, 'utf8'))
       if (!pagesBuild) {
-        return `export { default as memories } from ${JSON.stringify(normalizePath(resolve(root, memoriesFile)))};`
+        const localRecords = records.map(({ localImage, ...record }) => {
+          const image = availableLocalPhoto(resolve(root, 'public'), localImage)
+          return image ? { ...record, image, imageAlt: `Event photo from ${record.title}` } : record
+        })
+        return `export const memories = ${JSON.stringify(localRecords)};`
       }
 
       const assets = new Map<string, { source: string; compress: boolean }>()
@@ -40,10 +48,9 @@ export function rahContent(pagesBuild: boolean): Plugin {
         return fileName
       }
 
-      const records: Memory[] = JSON.parse(await readFile(resolve(root, memoriesFile), 'utf8'))
       const webRecords = records.map((record): Memory => {
-        const { id, title, semester, date, image, imageAlt, featured } = record
-        const photo = { id, title, semester, date, image: addAsset(image, true), imageAlt, featured }
+        const { id, title, semester, date, endDate, image, imageAlt, featured } = record
+        const photo = { id, title, semester, date, endDate, image: addAsset(image, true), imageAlt, featured }
         if (!record.tribute) return photo
         const { audio, video, captions, videoDurationSeconds, transcript } = record
         const media = forWeb({ audio, video, captions, videoDurationSeconds })

@@ -26,7 +26,7 @@ export function MemoryPanel({ memory, onClose, onPrevious, onNext, tourControls 
           <div className="memory-copy">
             <h2>{memory.title}</h2>
             <p className="eyebrow">{memory.semester}</p>
-            <EventDate date={memory.date} />
+            <EventDate date={memory.date} endDate={memory.endDate} />
           </div>
           {tourControls ?? <div className="panel-nav">
             <button type="button" onClick={onPrevious}>Previous</button>

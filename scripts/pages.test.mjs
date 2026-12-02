@@ -9,6 +9,12 @@ test('the Pages build uses compressed photos and leaves out USB-only and unused 
   assert.match(html, /\/rah-memory-globe\/assets\//)
   assert.ok(!files.some((file) => file === 'usb-only' || file.startsWith('usb-only/')))
   const data = JSON.parse(await readFile('src/data/memories.json', 'utf8'))
+  const mainScript = html.match(/src="\/rah-memory-globe\/(assets\/[^"]+\.js)"/)?.[1]
+  assert.ok(mainScript)
+  const bundle = await readFile(`dist/${mainScript}`, 'utf8')
+  for (const { localImage } of data) {
+    if (localImage) assert.ok(!bundle.includes(localImage), localImage)
+  }
   const photos = files.filter((file) => file.startsWith('web-photos/') && file.endsWith('.webp'))
   const rasterSources = data.filter(({ image }) => /\.(avif|jpe?g|png|webp)$/i.test(image))
   assert.deepEqual(new Set(photos), new Set(rasterSources.map(({ image }) => `web-photos/${image}.webp`)))

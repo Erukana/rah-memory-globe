@@ -1,6 +1,6 @@
 # A World of Memories
 
-An interactive farewell keepsake for Aleeyah Oliphant-Jean, Assistant Director of Rowan After Hours & Special Events. The globe arranges one photo per event into a sphere. There are 36 Fall 2023 events with photo placeholders, and six further semesters ready for their event lists.
+An interactive farewell keepsake for Aleeyah Oliphant-Jean, Assistant Director of Rowan After Hours & Special Events. The globe arranges one photo per event into a sphere. It includes 36 Fall 2023 events with placeholders and 35 Fall 2026 events with photos in the local copy.
 
 ## Run locally
 
@@ -20,11 +20,11 @@ Open the local address printed by Vite and choose **Explore Your World** on the 
 | Event photos, titles, semesters, and the optional tribute video | `src/data/memories.json` |
 | Welcome text and semester names | `src/data/config.json` |
 | Local photos, audio, and video | `public/memories/`, `public/audio/`, and `public/videos/` |
-| Videos and captions kept on USB | `public/usb-only/` |
+| Photos, videos, and captions kept on USB | `public/usb-only/` |
 
-1. Copy an approved photo to `public/memories/<semester>/`. Use WebP, JPEG, PNG, or AVIF. Choose a crop that keeps important faces away from the edges. The Pages build creates compressed WebP copies at up to 1,200 pixels on the long edge. The USB editions keep your original image files.
-2. Add one entry per event in `memories.json`. Give it a unique `id`, the event `title`, a `semester` from `config.json`, and a `date` in `YYYY-MM-DD` format.
-3. Use `placeholders/photo-pending.svg` until the photo is ready. Then set `image` to a path such as `memories/fall-2023/approved-photo.webp` and describe the photo in `imageAlt`. Paths start inside `public` and use forward slashes.
+1. Collect the photos in a folder for each semester. A dated filename such as `08-27 RAHlapalooza.jpg` makes it easy to match a photo to an event.
+2. Add one entry per event in `memories.json`. Give it a unique `id`, the event `title`, a `semester` from `config.json`, and a `date` in `YYYY-MM-DD` format. For a multi-day event, also set `endDate`.
+3. Set `image` to `placeholders/photo-pending.svg` when a photo is missing or reserved for USB. For a local photo, copy it under `public/usb-only/photos/<semester>/` and put that path, without `public/`, in `localImage`. Git ignores that folder. When a photo is approved for the web, put a copy under `public/memories/<semester>/`, set `image` to its relative path, and describe it in `imageAlt`. The Pages build makes compressed WebP copies at up to 1,200 pixels on the long edge.
 4. **Take a Journey** follows the events in the current semester in file order. To tour only selected events in a semester, set `featured` to `true` on those entries.
 5. Keep one record with `"tribute": true` for **One Last Memory**. The tribute tile is available in each semester that has events. Only this tile accepts optional `audio`, `video`, `captions`, and `transcript`. For an approved web clip, provide its actual `videoDurationSeconds` (up to 30 seconds). Keep longer videos and their captions in `public/usb-only/`, which Git ignores, and build the USB edition locally.
 

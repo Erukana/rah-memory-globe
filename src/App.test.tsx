@@ -54,6 +54,15 @@ test('the guided journey can be paused, advanced and exited in the fallback', as
   await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
 })
 
+test('Fall 2026 keeps a multi-day event together', async () => {
+  await explore()
+  fireEvent.change(screen.getByRole('combobox', { name: 'Semester' }), { target: { value: 'Fall 2026' } })
+  expect(screen.getByText('35 events', { exact: true })).toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: /Welcome Week Poster Sale 2026/ }))
+  const panel = screen.getByRole('dialog', { name: 'Welcome Week Poster Sale 2026' })
+  expect(within(panel).getByText(/September 1\s*–\s*3, 2026/)).toBeInTheDocument()
+})
+
 test('the golden tile opens the tribute with reduced motion', async () => {
   await explore()
   fireEvent.click(screen.getByRole('button', { name: 'Pause motion' }))

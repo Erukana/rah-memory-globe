@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { existsSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { pathToFileURL } from 'node:url'
 import { resolve } from 'node:path'
@@ -7,6 +8,9 @@ import { createOfflineServer } from './serve-offline.mjs'
 const require = createRequire(import.meta.url)
 const { chromium } = require(process.env.RAH_PLAYWRIGHT_MODULE ?? 'playwright')
 const firstEvent = "RAH Kickoff Weekend: Dec' Your Dorm"
+const firstFall2026 = 'Welcome Week: RAHlapalooza'
+const firstLocalPhoto = 'usb-only/photos/fall-2026/fall-20260827.jpg'
+const hasLocalAlbum = existsSync(`public/${firstLocalPhoto}`)
 
 async function serve(directory, prefix = '') {
   const server = await createOfflineServer(directory)
@@ -123,6 +127,12 @@ try {
     await desktop.locator('main').evaluate((main) => main.scrollIntoView({ behavior: 'instant' }))
     await desktop.screenshot({ path: process.env.RAH_SCREENSHOT })
   }
+  await semester.selectOption('Fall 2026')
+  await desktop.getByText('35 events', { exact: true }).waitFor()
+  await keyboardMemory.press('Enter')
+  const webAlbumPanel = desktop.getByRole('dialog', { name: firstFall2026 })
+  await webAlbumPanel.waitFor()
+  assert.match(await webAlbumPanel.locator('img').getAttribute('src'), /\/placeholders\/photo-pending\.svg$/)
 
   const mobile = await makePage(offline.url, {
     viewport: { width: 390, height: 844 },
@@ -158,6 +168,14 @@ try {
   await mobile.getByRole('heading', { name: /With Gratitude,.*Your RAH Family/ }).waitFor()
   await mobile.getByRole('button', { name: 'Close tribute' }).tap()
   await mobile.waitForFunction(() => !document.querySelector('dialog[open]'))
+  await mobile.getByRole('combobox', { name: 'Semester' }).selectOption('Fall 2026')
+  await mobile.getByRole('button', { name: 'Open first memory' }).press('Enter')
+  const offlineAlbumPanel = mobile.getByRole('dialog', { name: firstFall2026 })
+  await offlineAlbumPanel.waitFor()
+  assert.equal(await offlineAlbumPanel.locator('time').getAttribute('datetime'), '2026-08-27')
+  assert.equal(await offlineAlbumPanel.locator('img').getAttribute('src'),
+    hasLocalAlbum ? `./${firstLocalPhoto}` : './placeholders/photo-pending.svg')
+  await offlineAlbumPanel.locator('img').evaluate((picture) => picture.decode())
 
   if (process.env.RAH_TEST_KEEPESAKE !== '0') {
     const fileUrl = pathToFileURL(resolve('dist-keepsake/A World of Memories.html')).href
@@ -174,10 +192,18 @@ try {
     assert.equal(await panel.locator('time').textContent(), 'September 7, 2023')
     const image = panel.locator('img')
     assert.ok(await image.evaluate((element) => element.complete && element.naturalWidth > 0 && element.src.startsWith('data:')))
+    await file.keyboard.press('Escape')
+    await file.waitForFunction(() => !document.querySelector('dialog[open]'))
+    await file.getByRole('combobox', { name: 'Semester' }).selectOption('Fall 2026')
+    await file.getByRole('button', { name: 'Open first memory' }).press('Enter')
+    const standaloneImage = file.getByRole('dialog', { name: firstFall2026 }).locator('img')
+    await standaloneImage.waitFor()
+    assert.match(await standaloneImage.getAttribute('src'), hasLocalAlbum ? /^data:image\/jpeg;base64,/ : /^data:image\/svg\+xml;base64,/)
+    await standaloneImage.evaluate((picture) => picture.decode())
   }
   assert.deepEqual(browserErrors, [])
   assert.deepEqual(externalRequests, [])
-  console.log('Passed the 3D globe, semester filtering, one-photo event panels, keyboard navigation, tour, mobile pinch, tribute, and offline file launch.')
+  console.log('Passed the globe, Fall 2026 event switching, web placeholders, offline photo loading, tour, mobile pinch, and tribute.')
 } finally {
   await browser.close()
   await Promise.all(servers.map((server) => server.close()))

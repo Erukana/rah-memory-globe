@@ -288,6 +288,303 @@
     "imageAlt": "Event photo placeholder"
   },
   {
+    "id": "fall-20240829",
+    "title": "RAHlapalooza",
+    "semester": "Fall 2024",
+    "date": "2024-08-29",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2024/fall-20240829.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "fall-20240830",
+    "title": "Shop & Style with SUP & RAH",
+    "semester": "Fall 2024",
+    "date": "2024-08-30",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2024/fall-20240830.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "fall-20240905",
+    "title": "RAH Kickoff Weekend: Dec' Your Dorm",
+    "semester": "Fall 2024",
+    "date": "2024-09-05",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2024/fall-20240905.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "fall-20240907",
+    "title": "RAH Kickoff Weekend: RAH Gone Wild",
+    "semester": "Fall 2024",
+    "date": "2024-09-07",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2024/fall-20240907.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "fall-20240912",
+    "title": "RAH & SUP: Annual Fall Comedy Show ft. Marcello Hernandez",
+    "semester": "Fall 2024",
+    "date": "2024-09-12",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2024/fall-20240912.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "fall-20240914",
+    "title": "RAH: $1,000 Family Weekend Bingo",
+    "semester": "Fall 2024",
+    "date": "2024-09-14",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2024/fall-20240914.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "fall-20240919",
+    "title": "Throwback Thursday: RAH Takes the 90's",
+    "semester": "Fall 2024",
+    "date": "2024-09-19",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2024/fall-20240919.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "fall-20240920",
+    "title": "RAH: Anime Night",
+    "semester": "Fall 2024",
+    "date": "2024-09-20",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2024/fall-20240920.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "fall-20240925",
+    "title": "Profs Place Trivia: Disney",
+    "semester": "Fall 2024",
+    "date": "2024-09-25",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2024/fall-20240925.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "fall-20240927",
+    "title": "TriviRAH",
+    "semester": "Fall 2024",
+    "date": "2024-09-27",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2024/fall-20240927.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "fall-20241003",
+    "title": "RAH: Career Extravaganza - Prep for the Fairs!",
+    "semester": "Fall 2024",
+    "date": "2024-10-03",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2024/fall-20241003.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "fall-20241005",
+    "title": "RAH: Breast Cancer Awareness $1,000 Bingo",
+    "semester": "Fall 2024",
+    "date": "2024-10-05",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2024/fall-20241005.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "fall-20241010",
+    "title": "RAH: Milkshakes & Minigolf",
+    "semester": "Fall 2024",
+    "date": "2024-10-10",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2024/fall-20241010.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "fall-20241012",
+    "title": "RAH: Saturday Night Lights 2024",
+    "semester": "Fall 2024",
+    "date": "2024-10-12",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2024/fall-20241012.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "fall-20241017",
+    "title": "dRAHg Workshop",
+    "semester": "Fall 2024",
+    "date": "2024-10-17",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2024/fall-20241017.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "fall-20241023",
+    "title": "Profs Place Trivia: Halloween",
+    "semester": "Fall 2024",
+    "date": "2024-10-23",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2024/fall-20241023.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "fall-20241024",
+    "title": "RAHloween Weekend: Dungeons & dRAHgons",
+    "semester": "Fall 2024",
+    "date": "2024-10-24",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2024/fall-20241024.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "fall-20241025-haunted-student-center",
+    "title": "Haunted Student Center 2024",
+    "semester": "Fall 2024",
+    "date": "2024-10-25",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2024/fall-20241025-haunted-student-center.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "fall-20241025-classic-halloween",
+    "title": "RAHloween Weekend: Classic Halloween",
+    "semester": "Fall 2024",
+    "date": "2024-10-25",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2024/fall-20241025-classic-halloween.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "fall-20241026",
+    "title": "RAHloween Weekend: Murder Mystery Dinner",
+    "semester": "Fall 2024",
+    "date": "2024-10-26",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2024/fall-20241026.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "fall-20241031",
+    "title": "Homecoming 2024: Lip Sync Competition",
+    "semester": "Fall 2024",
+    "date": "2024-10-31",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2024/fall-20241031.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "fall-20241101",
+    "title": "Homecoming Harvest Festival 2024",
+    "semester": "Fall 2024",
+    "date": "2024-11-01",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2024/fall-20241101.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "fall-20241107",
+    "title": "RAHcade",
+    "semester": "Fall 2024",
+    "date": "2024-11-07",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2024/fall-20241107.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "fall-20241113-fall-for-sup",
+    "title": "Fall for SUP: Craft Night",
+    "semester": "Fall 2024",
+    "date": "2024-11-13",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2024/fall-20241113-fall-for-sup.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "fall-20241113-profs-place-trivia",
+    "title": "Profs Place Trivia: Bouncer's Choice",
+    "semester": "Fall 2024",
+    "date": "2024-11-13",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2024/fall-20241113-profs-place-trivia.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "fall-20241114",
+    "title": "RAH: Comfy Casino Night",
+    "semester": "Fall 2024",
+    "date": "2024-11-14",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2024/fall-20241114.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "fall-20241115",
+    "title": "RAHcappella 2024",
+    "semester": "Fall 2024",
+    "date": "2024-11-15",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2024/fall-20241115.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "fall-20241119",
+    "title": "RAH: $1,000 Stars & Stripes Bingo",
+    "semester": "Fall 2024",
+    "date": "2024-11-19",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2024/fall-20241119.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "fall-20241121",
+    "title": "RAH: PJ's, Puppies, & Pancakes",
+    "semester": "Fall 2024",
+    "date": "2024-11-21",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2024/fall-20241121.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "fall-20241122",
+    "title": "RAH: Beauty Beyond Distress Pageant",
+    "semester": "Fall 2024",
+    "date": "2024-11-22",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2024/fall-20241122.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "fall-20241204",
+    "title": "Profs Place Trivia: Winter Holidays",
+    "semester": "Fall 2024",
+    "date": "2024-12-04",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2024/fall-20241204.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "fall-20241207",
+    "title": "RAH: Art After Hours",
+    "semester": "Fall 2024",
+    "date": "2024-12-07",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2024/fall-20241207.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "fall-20241211",
+    "title": "Cram Jam",
+    "semester": "Fall 2024",
+    "date": "2024-12-11",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2024/fall-20241211.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
     "id": "spring-20250123",
     "title": "RAH Welcome Back Weekend: Milkshakes & Mini Golf",
     "semester": "Spring 2025",

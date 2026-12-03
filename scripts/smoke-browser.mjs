@@ -96,7 +96,7 @@ try {
   await desktop.mouse.up()
   await desktop.mouse.wheel(0, -140)
   const semester = desktop.getByRole('combobox', { name: 'Semester' })
-  await semester.selectOption('Fall 2024')
+  await semester.selectOption('Spring 2024')
   await desktop.getByText('Events for this semester will appear here.').waitFor()
   await canvas.waitFor({ state: 'hidden' })
   await semester.selectOption('Fall 2023')

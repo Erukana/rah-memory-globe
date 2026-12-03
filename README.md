@@ -1,6 +1,6 @@
 # A World of Memories
 
-An interactive farewell keepsake for Aleeyah Oliphant-Jean, Assistant Director of Rowan After Hours & Special Events. The globe arranges one photo per event into a sphere. It includes 36 Fall 2023 events with placeholders and four photo albums in the local copy, with 24 Spring 2025 events, 34 Fall 2025 events, 27 Spring 2026 events, and 35 Fall 2026 events.
+An interactive farewell keepsake for Aleeyah Oliphant-Jean, Assistant Director of Rowan After Hours & Special Events. The globe arranges one photo per event into a sphere. It includes 36 Fall 2023 events with placeholders and five photo albums in the local copy, with 33 Fall 2024 events, 24 Spring 2025 events, 34 Fall 2025 events, 27 Spring 2026 events, and 35 Fall 2026 events.
 
 ## Run locally
 

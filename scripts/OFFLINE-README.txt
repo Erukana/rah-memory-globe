@@ -12,5 +12,5 @@ Run "node serve-offline.mjs", then open http://127.0.0.1:4173/.
 Press Ctrl+C in Terminal when finished. If port 4173 is busy, set
 RAH_OFFLINE_PORT to another port before launching.
 
-The Fall 2026 photos included at build time travel with this copy.
+The Spring and Fall 2026 photos included at build time travel with this copy.
 Events without a bundled photo use a placeholder.

@@ -63,6 +63,16 @@ test('Fall 2026 keeps a multi-day event together', async () => {
   expect(within(panel).getByText(/September 1\s*–\s*3, 2026/)).toBeInTheDocument()
 })
 
+test('Spring 2026 keeps events on the same date on separate tiles', async () => {
+  await explore()
+  fireEvent.change(screen.getByRole('combobox', { name: 'Semester' }), { target: { value: 'Spring 2026' } })
+  expect(screen.getByText('27 events', { exact: true })).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: /NPR Tiny Desk Edition/ })).toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: /Hollybash Promo/ }))
+  const panel = screen.getByRole('dialog', { name: 'SUP & RAH: Hollybash Promo' })
+  expect(within(panel).getByText('April 9, 2026')).toHaveAttribute('datetime', '2026-04-09')
+})
+
 test('the golden tile opens the tribute with reduced motion', async () => {
   await explore()
   fireEvent.click(screen.getByRole('button', { name: 'Pause motion' }))

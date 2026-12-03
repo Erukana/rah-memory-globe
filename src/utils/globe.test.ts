@@ -26,6 +26,10 @@ describe('memory content', () => {
   it('shows only the current semester even with 252 events across seven terms', () => {
     const events = filterMemories(memories as Memory[], 'Fall 2023')
     expect(events).toHaveLength(36)
+    const fall2025 = filterMemories(memories as Memory[], 'Fall 2025')
+    expect(fall2025).toHaveLength(34)
+    expect(fall2025.filter((event) => event.date === '2025-10-24').map((event) => event.title))
+      .toEqual(['Haunted Student Center 2025', 'Navratri Night'])
     expect(filterMemories(memories as Memory[], 'Fall 2026')).toHaveLength(35)
     const fullSchedule = config.semesters.flatMap((semester) =>
       events.map((event) => ({ ...event, id: `${semester}-${event.id}`, semester })),

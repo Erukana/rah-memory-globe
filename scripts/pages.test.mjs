@@ -22,9 +22,10 @@ test('the Pages build uses compressed photos and leaves out USB-only and unused 
     assert.ok(files.includes(image), image)
   }
   for (const file of photos) {
-    const { format, width, height } = await sharp(`dist/${file}`).metadata()
+    const { format, width, height, exif, xmp, iptc } = await sharp(`dist/${file}`).metadata()
     assert.equal(format, 'webp')
     assert.ok(Math.max(width, height) <= 1200, file)
+    assert.ok(!exif && !xmp && !iptc, file)
   }
 
   const expectedVideos = new Set(data

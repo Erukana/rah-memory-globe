@@ -86,7 +86,7 @@ try {
       }
     }
   }
-  assert.ok(await clickedEvent.isVisible(), 'pointer should open a photo placeholder tile')
+  assert.ok(await clickedEvent.isVisible(), 'pointer should open an event photo tile')
   await desktop.keyboard.press('Escape')
   await desktop.getByRole('dialog').waitFor({ state: 'hidden' })
 
@@ -111,7 +111,9 @@ try {
   assert.equal(await eventPanel.locator('time').getAttribute('datetime'), '2023-09-07')
   assert.equal(await eventPanel.locator('time').textContent(), 'September 7, 2023')
   assert.equal(await eventPanel.locator('img').count(), 1)
-  assert.match(await eventPanel.locator('.memory-photo').getAttribute('src'), /\/placeholders\/photo-pending\.svg$/)
+  const webFirstPhoto = eventPanel.locator('.memory-photo')
+  assert.match(await webFirstPhoto.getAttribute('src'), /\/web-photos\/memories\/fall-2023\/fall-2023-0907\.webp\.webp$/)
+  await webFirstPhoto.evaluate((picture) => picture.decode())
   await desktop.keyboard.press('Escape')
   await desktop.getByRole('dialog').waitFor({ state: 'hidden' })
   assert.ok(await keyboardMemory.evaluate((element) => element === document.activeElement))
@@ -131,7 +133,9 @@ try {
   await keyboardMemory.press('Enter')
   const webAlbumPanel = desktop.getByRole('dialog', { name: firstFall2026 })
   await webAlbumPanel.waitFor()
-  assert.match(await webAlbumPanel.locator('img').getAttribute('src'), /\/placeholders\/photo-pending\.svg$/)
+  const webAlbumPhoto = webAlbumPanel.locator('img')
+  assert.match(await webAlbumPhoto.getAttribute('src'), /\/web-photos\/memories\/fall-2026\/fall-20260827\.webp\.webp$/)
+  await webAlbumPhoto.evaluate((picture) => picture.decode())
 
   const mobile = await makePage(offline.url, {
     viewport: { width: 390, height: 844 },
@@ -174,7 +178,7 @@ try {
   await offlineAlbumPanel.waitFor()
   assert.equal(await offlineAlbumPanel.locator('time').getAttribute('datetime'), '2026-08-27')
   assert.equal(await offlineAlbumPanel.locator('img').getAttribute('src'),
-    hasLocalAlbum ? `./${firstLocalPhoto}` : './placeholders/photo-pending.svg')
+    hasLocalAlbum ? `./${firstLocalPhoto}` : './memories/fall-2026/fall-20260827.webp')
   await offlineAlbumPanel.locator('img').evaluate((picture) => picture.decode())
 
   if (process.env.RAH_TEST_KEEPESAKE !== '0') {
@@ -198,7 +202,7 @@ try {
     await file.getByRole('button', { name: 'Open first memory' }).press('Enter')
     const standaloneImage = file.getByRole('dialog', { name: firstFall2026 }).locator('img')
     await standaloneImage.waitFor()
-    assert.match(await standaloneImage.getAttribute('src'), hasLocalAlbum ? /^data:image\/jpeg;base64,/ : /^data:image\/svg\+xml;base64,/)
+    assert.match(await standaloneImage.getAttribute('src'), hasLocalAlbum ? /^data:image\/jpeg;base64,/ : /^data:image\/webp;base64,/)
     await standaloneImage.evaluate((picture) => picture.decode())
     await file.keyboard.press('Escape')
     await file.waitForFunction(() => !document.querySelector('dialog[open]'))
@@ -210,12 +214,12 @@ try {
     assert.equal(await springPanel.locator('time').getAttribute('datetime'), '2026-01-22')
     const springPhoto = springPanel.locator('img')
     const hasSpringAlbum = existsSync('public/usb-only/photos/spring-2026/spring-20260122.jpg')
-    assert.match(await springPhoto.getAttribute('src'), hasSpringAlbum ? /^data:image\/jpeg;base64,/ : /^data:image\/svg\+xml;base64,/)
+    assert.match(await springPhoto.getAttribute('src'), hasSpringAlbum ? /^data:image\/jpeg;base64,/ : /^data:image\/webp;base64,/)
     await springPhoto.evaluate((picture) => picture.decode())
   }
   assert.deepEqual(browserErrors, [])
   assert.deepEqual(externalRequests, [])
-  console.log('Passed the globe, Fall 2026 event switching, web placeholders, offline photo loading, tour, mobile pinch, and tribute.')
+  console.log('Passed the globe, Fall 2026 event switching, web and offline photo loading, tour, mobile pinch, and tribute.')
 } finally {
   await browser.close()
   await Promise.all(servers.map((server) => server.close()))

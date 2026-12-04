@@ -1,6 +1,6 @@
 # A World of Memories
 
-An interactive farewell keepsake for Aleeyah Oliphant-Jean, Assistant Director of Rowan After Hours & Special Events. The globe includes 201 event tiles across seven semesters, each with a photo in the offline copy. Fall 2023 has 28 events, Spring 2024 has 20, Fall 2024 has 33, Spring 2025 has 24, Fall 2025 has 34, Spring 2026 has 27, and Fall 2026 has 35.
+An interactive farewell keepsake for Aleeyah Oliphant-Jean, Assistant Director of Rowan After Hours & Special Events. The globe includes 201 event tiles with photos across seven semesters. Fall 2023 has 28 events, Spring 2024 has 20, Fall 2024 has 33, Spring 2025 has 24, Fall 2025 has 34, Spring 2026 has 27, and Fall 2026 has 35.
 
 ## Run locally
 
@@ -19,7 +19,7 @@ Open the local address printed by Vite and choose **Explore Your World** on the 
 | --- | --- |
 | Event photos, titles, semesters, and the optional tribute video | `src/data/memories.json` |
 | Welcome text and semester names | `src/data/config.json` |
-| Local photos, audio, and video | `public/memories/`, `public/audio/`, and `public/videos/` |
+| Public photos, audio, and video | `public/memories/`, `public/audio/`, and `public/videos/` |
 | Photos, videos, and captions kept on USB | `public/usb-only/` |
 
 1. Collect the photos in a folder for each semester. A dated filename such as `08-27 RAHlapalooza.jpg` makes it easy to match a photo to an event.
@@ -52,7 +52,7 @@ The workflow checks and builds the web edition on pull requests, pushes to `main
 
 Once the owner has approved the site audience:
 
-1. In the private repository, go to **Settings → Pages** and select **GitHub Actions** as the source. Check the site audience and plan before publishing.
+1. In the repository, go to **Settings → Pages** and select **GitHub Actions** as the source. Check the site audience and plan before publishing.
 2. Set the repository Actions variable `PAGES_DEPLOY_ENABLED` to `true`. Deploy by merging approved work into `main` or by running **Build and deploy GitHub Pages** on `main` from the **Actions** tab.
 3. Use the URL reported by the deployment job. A standard project site is served from `https://<owner>.github.io/rah-memory-globe/`. The Vite production base path is `/rah-memory-globe/`.
 

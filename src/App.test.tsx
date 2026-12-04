@@ -37,7 +37,7 @@ test('semester filtering opens a photo with its event title, semester, and date'
   expect(within(panel).getByText('Fall 2023', { exact: true })).toBeInTheDocument()
   expect(within(panel).getByText('September 7, 2023')).toHaveAttribute('datetime', '2023-09-07')
   expect(within(panel).getAllByRole('img')).toHaveLength(1)
-  expect(within(panel).getByRole('img')).toHaveAttribute('src', expect.stringMatching(/\/(photo-pending\.svg|fall-2023-0907\.jpg)$/))
+  expect(within(panel).getByRole('img')).toHaveAttribute('src', expect.stringMatching(/\/fall-2023-0907\.(jpg|webp)$/))
   expect(panel.querySelector('.memory-copy')?.textContent).toBe(`${firstEvent}Fall 2023September 7, 2023`)
   expect(panel.querySelector('audio, video, blockquote')).toBeNull()
   expect(within(panel).getByRole('button', { name: /^Next$/ })).toBeInTheDocument()

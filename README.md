@@ -1,6 +1,6 @@
 # A World of Memories
 
-An interactive farewell keepsake for Aleeyah Oliphant-Jean, Assistant Director of Rowan After Hours & Special Events. The globe includes 214 event tiles across seven semesters and 201 photos in the offline copy. Fall 2023 has 41 events, including 28 with photos. Spring 2024 has 20 events, Fall 2024 has 33, Spring 2025 has 24, Fall 2025 has 34, Spring 2026 has 27, and Fall 2026 has 35.
+An interactive farewell keepsake for Aleeyah Oliphant-Jean, Assistant Director of Rowan After Hours & Special Events. The globe includes 201 event tiles across seven semesters, each with a photo in the offline copy. Fall 2023 has 28 events, Spring 2024 has 20, Fall 2024 has 33, Spring 2025 has 24, Fall 2025 has 34, Spring 2026 has 27, and Fall 2026 has 35.
 
 ## Run locally
 

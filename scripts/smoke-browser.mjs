@@ -99,7 +99,7 @@ try {
   await semester.selectOption('Spring 2024')
   await desktop.getByText('20 events', { exact: true }).waitFor()
   await semester.selectOption('Fall 2023')
-  await desktop.getByText('41 events', { exact: true }).waitFor()
+  await desktop.getByText('28 events', { exact: true }).waitFor()
   await canvas.waitFor()
   await semester.focus()
   await desktop.keyboard.press('Tab')

@@ -63,36 +63,12 @@
     "imageAlt": "Event photo placeholder"
   },
   {
-    "id": "fall-2023-0922",
-    "title": "Milkshakes & Minigolf",
-    "semester": "Fall 2023",
-    "date": "2023-09-22",
-    "image": "placeholders/photo-pending.svg",
-    "imageAlt": "Event photo placeholder"
-  },
-  {
     "id": "fall-2023-0923",
     "title": "dRAHg Workshop",
     "semester": "Fall 2023",
     "date": "2023-09-23",
     "image": "placeholders/photo-pending.svg",
     "localImage": "usb-only/photos/fall-2023/fall-2023-0923.jpg",
-    "imageAlt": "Event photo placeholder"
-  },
-  {
-    "id": "fall-2023-0928",
-    "title": "Career Extravaganza: Prep for the Fairs!",
-    "semester": "Fall 2023",
-    "date": "2023-09-28",
-    "image": "placeholders/photo-pending.svg",
-    "imageAlt": "Event photo placeholder"
-  },
-  {
-    "id": "fall-2023-0929",
-    "title": "Family Weekend Open Mic Night & Talent Show",
-    "semester": "Fall 2023",
-    "date": "2023-09-29",
-    "image": "placeholders/photo-pending.svg",
     "imageAlt": "Event photo placeholder"
   },
   {
@@ -168,28 +144,12 @@
     "imageAlt": "Event photo placeholder"
   },
   {
-    "id": "fall-2023-1019",
-    "title": "Accessibility & Inclusion Open Mic Night",
-    "semester": "Fall 2023",
-    "date": "2023-10-19",
-    "image": "placeholders/photo-pending.svg",
-    "imageAlt": "Event photo placeholder"
-  },
-  {
     "id": "fall-2023-1020",
     "title": "EuphoRiAH Glow Night",
     "semester": "Fall 2023",
     "date": "2023-10-20",
     "image": "placeholders/photo-pending.svg",
     "localImage": "usb-only/photos/fall-2023/fall-2023-1020.jpg",
-    "imageAlt": "Event photo placeholder"
-  },
-  {
-    "id": "fall-2023-1021",
-    "title": "Cards Against Humanity Hypnotist Show",
-    "semester": "Fall 2023",
-    "date": "2023-10-21",
-    "image": "placeholders/photo-pending.svg",
     "imageAlt": "Event photo placeholder"
   },
   {
@@ -229,30 +189,6 @@
     "imageAlt": "Event photo placeholder"
   },
   {
-    "id": "fall-2023-1102",
-    "title": "Midnight Madness",
-    "semester": "Fall 2023",
-    "date": "2023-11-02",
-    "image": "placeholders/photo-pending.svg",
-    "imageAlt": "Event photo placeholder"
-  },
-  {
-    "id": "fall-2023-1103",
-    "title": "Philly Weekend: RAHlidelphia Live",
-    "semester": "Fall 2023",
-    "date": "2023-11-03",
-    "image": "placeholders/photo-pending.svg",
-    "imageAlt": "Event photo placeholder"
-  },
-  {
-    "id": "fall-2023-1104",
-    "title": "Philly Weekend: City of bRAHtherly Love",
-    "semester": "Fall 2023",
-    "date": "2023-11-04",
-    "image": "placeholders/photo-pending.svg",
-    "imageAlt": "Event photo placeholder"
-  },
-  {
     "id": "fall-2023-1109",
     "title": "Improv Night",
     "semester": "Fall 2023",
@@ -262,36 +198,12 @@
     "imageAlt": "Event photo placeholder"
   },
   {
-    "id": "fall-2023-1110",
-    "title": "Comfy Casino Night",
-    "semester": "Fall 2023",
-    "date": "2023-11-10",
-    "image": "placeholders/photo-pending.svg",
-    "imageAlt": "Event photo placeholder"
-  },
-  {
     "id": "fall-2023-1111",
     "title": "$1,000 Stars & Stripes Bingo",
     "semester": "Fall 2023",
     "date": "2023-11-11",
     "image": "placeholders/photo-pending.svg",
     "localImage": "usb-only/photos/fall-2023/fall-2023-1111.jpg",
-    "imageAlt": "Event photo placeholder"
-  },
-  {
-    "id": "fall-2023-1116",
-    "title": "Creativity and Open Mic Night",
-    "semester": "Fall 2023",
-    "date": "2023-11-16",
-    "image": "placeholders/photo-pending.svg",
-    "imageAlt": "Event photo placeholder"
-  },
-  {
-    "id": "fall-2023-1117",
-    "title": "Shoujo vs. Shounen Anime Night",
-    "semester": "Fall 2023",
-    "date": "2023-11-17",
-    "image": "placeholders/photo-pending.svg",
     "imageAlt": "Event photo placeholder"
   },
   {
@@ -319,22 +231,6 @@
     "date": "2023-11-30",
     "image": "placeholders/photo-pending.svg",
     "localImage": "usb-only/photos/fall-2023/fall-2023-1130.jpg",
-    "imageAlt": "Event photo placeholder"
-  },
-  {
-    "id": "fall-2023-1201",
-    "title": "RAH's Winter Wonderland",
-    "semester": "Fall 2023",
-    "date": "2023-12-01",
-    "image": "placeholders/photo-pending.svg",
-    "imageAlt": "Event photo placeholder"
-  },
-  {
-    "id": "fall-2023-1202",
-    "title": "Happy RAHlidays",
-    "semester": "Fall 2023",
-    "date": "2023-12-02",
-    "image": "placeholders/photo-pending.svg",
     "imageAlt": "Event photo placeholder"
   },
   {

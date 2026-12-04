@@ -25,7 +25,7 @@ describe('memory content', () => {
 
   it('shows only the current semester across all seven terms', () => {
     const albums = config.semesters.map((semester) => filterMemories(memories as Memory[], semester))
-    expect(albums.map((events) => events.length)).toEqual([41, 20, 33, 24, 34, 27, 35])
+    expect(albums.map((events) => events.length)).toEqual([28, 20, 33, 24, 34, 27, 35])
     expect(albums.flat().filter((event) => event.localImage)).toHaveLength(201)
     for (const [index, semester] of config.semesters.entries()) {
       expect(albums[index].every((event) => event.semester === semester)).toBe(true)

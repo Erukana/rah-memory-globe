@@ -22,7 +22,7 @@ test('semester filtering opens a photo with its event title, semester, and date'
   expect(screen.queryByRole('combobox', { name: 'Chapter' })).not.toBeInTheDocument()
   const semester = screen.getByRole('combobox', { name: 'Semester' })
   expect(semester).toHaveValue('Fall 2023')
-  expect(screen.getByText('41 events', { exact: true })).toBeInTheDocument()
+  expect(screen.getByText('28 events', { exact: true })).toBeInTheDocument()
   fireEvent.change(semester, { target: { value: 'Fall 2024' } })
   expect(screen.getByText('33 events', { exact: true })).toBeInTheDocument()
   expect(screen.getByRole('button', { name: /Haunted Student Center 2024/ })).toBeInTheDocument()

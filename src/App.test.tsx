@@ -17,6 +17,8 @@ async function explore() {
 
 test('semester filtering opens a photo with its event title, semester, and date', async () => {
   await explore()
+  expect(screen.getByText('Explore the world of memories you helped create.')).toBeInTheDocument()
+  expect(screen.getByRole('heading', { name: 'A Journey Worth Remembering.' })).toBeInTheDocument()
   expect(screen.getByText(/3D globe is unavailable/)).toBeInTheDocument()
   expect(screen.queryByRole('button', { name: /^Gallery$/ })).not.toBeInTheDocument()
   expect(screen.queryByRole('combobox', { name: 'Chapter' })).not.toBeInTheDocument()
@@ -80,6 +82,8 @@ test('the golden tile opens the tribute with reduced motion', async () => {
   fireEvent.click(screen.getByRole('button', { name: 'Pause motion' }))
   fireEvent.click(screen.getByRole('button', { name: /One Last Memory/ }))
   const tribute = screen.getByRole('dialog', { name: 'Final tribute' })
-  expect(within(tribute).getByText('Once RAH, Always RAH.')).toBeInTheDocument()
-  expect(within(tribute).getByRole('heading', { name: /With Gratitude,.*Your RAH Family/ })).toBeInTheDocument()
+  expect(within(tribute).getByRole('heading', { name: 'The End of a Chapter, Not the End of Your Impact.' })).toBeInTheDocument()
+  expect(within(tribute).getByRole('heading', { name: 'You Helped Create a World of Memories.' })).toBeInTheDocument()
+  expect(within(tribute).getByText('Every event had an ending, but your impact never will.')).toBeInTheDocument()
+  expect(within(tribute).getByText('Erwin Wambi')).toBeInTheDocument()
 })

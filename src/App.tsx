@@ -145,6 +145,7 @@ function App() {
           <div className="experience-title">
             <p className="eyebrow">Celebrating {config.recipient}</p>
             <h1>{config.title}</h1>
+            <p className="experience-prompt">Explore the world of memories you helped create.</p>
           </div>
 
           <div className="filter-panel">
@@ -194,7 +195,7 @@ function App() {
         </section>
 
         <section className="timeline" aria-labelledby="timeline-title">
-          <h2 id="timeline-title">Explore by semester</h2>
+          <h2 id="timeline-title">A Journey Worth Remembering.</h2>
           <div role="group" aria-label="Semester timeline">
             {config.semesters.map((term) => (
               <button type="button" key={term} aria-pressed={semester === term} onClick={() => {
@@ -205,12 +206,16 @@ function App() {
           </div>
         </section>
 
-        <footer className="site-footer">
-          <span className="footer-star" aria-hidden="true">✦</span>
-          <h2>You helped create this world.<br />Now it’s yours to explore.</h2>
-          <p>With gratitude, your RAH family.</p>
-        </footer>
+        <section className="farewell-section" aria-labelledby="farewell-title">
+          <h2 id="farewell-title">Beyond the Last Event.</h2>
+          <button className="gold-button" type="button" onClick={() => setTributeOpen(true)}>
+            Read the Farewell
+          </button>
+        </section>
       </main>
+      <footer className="site-footer">
+        <p>Created with gratitude, in celebration of your RAH legacy.</p>
+      </footer>
 
       <MemoryPanel
         memory={selectedMemory}
@@ -237,7 +242,7 @@ function App() {
         )}
       </AnimatePresence>
 
-      <Tribute open={tributeOpen} reducedMotion={reducedMotion} onClose={() => setTributeOpen(false)} memory={tributeMemory} />
+      <Tribute open={tributeOpen} onClose={() => setTributeOpen(false)} memory={tributeMemory} />
 
       <AnimatePresence>
         {welcomeOpen && <Welcome config={config} onExplore={() => setWelcomeOpen(false)} />}

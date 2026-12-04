@@ -24,6 +24,7 @@ export type Memory = (PhotoMemory & { tribute?: false }) | TributeMemory
 export interface ExperienceConfig {
   title: string
   subtitle: string
+  openingMessage: string
   role: string
   dateRange: string
   recipient: string

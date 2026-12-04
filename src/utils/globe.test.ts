@@ -23,23 +23,16 @@ describe('memory content', () => {
     expect(typedMemories.some((memory) => memory.tribute)).toBe(true)
   })
 
-  it('shows only the current semester even with 252 events across seven terms', () => {
-    const events = filterMemories(memories as Memory[], 'Fall 2023')
-    expect(events).toHaveLength(36)
+  it('shows only the current semester across all seven terms', () => {
+    const albums = config.semesters.map((semester) => filterMemories(memories as Memory[], semester))
+    expect(albums.map((events) => events.length)).toEqual([41, 20, 33, 24, 34, 27, 35])
+    expect(albums.flat().filter((event) => event.localImage)).toHaveLength(201)
+    for (const [index, semester] of config.semesters.entries()) {
+      expect(albums[index].every((event) => event.semester === semester)).toBe(true)
+    }
     const fall2025 = filterMemories(memories as Memory[], 'Fall 2025')
-    expect(fall2025).toHaveLength(34)
     expect(fall2025.filter((event) => event.date === '2025-10-24').map((event) => event.title))
       .toEqual(['Haunted Student Center 2025', 'Navratri Night'])
-    expect(filterMemories(memories as Memory[], 'Fall 2026')).toHaveLength(35)
-    const fullSchedule = config.semesters.flatMap((semester) =>
-      events.map((event) => ({ ...event, id: `${semester}-${event.id}`, semester })),
-    )
-    expect(fullSchedule).toHaveLength(252)
-    for (const semester of config.semesters) {
-      const filtered = filterMemories(fullSchedule, semester)
-      expect(filtered).toHaveLength(36)
-      expect(filtered.every((event) => event.semester === semester)).toBe(true)
-    }
   })
 
   it('keeps configured terms and media consistent', () => {

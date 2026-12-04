@@ -1,6 +1,6 @@
 # A World of Memories
 
-An interactive farewell keepsake for Aleeyah Oliphant-Jean, Assistant Director of Rowan After Hours & Special Events. The globe arranges one photo per event into a sphere. It includes 36 Fall 2023 events with placeholders and five photo albums in the local copy, with 33 Fall 2024 events, 24 Spring 2025 events, 34 Fall 2025 events, 27 Spring 2026 events, and 35 Fall 2026 events.
+An interactive farewell keepsake for Aleeyah Oliphant-Jean, Assistant Director of Rowan After Hours & Special Events. The globe includes 214 event tiles across seven semesters and 201 photos in the offline copy. Fall 2023 has 41 events, including 28 with photos. Spring 2024 has 20 events, Fall 2024 has 33, Spring 2025 has 24, Fall 2025 has 34, Spring 2026 has 27, and Fall 2026 has 35.
 
 ## Run locally
 
@@ -28,7 +28,7 @@ Open the local address printed by Vite and choose **Explore Your World** on the 
 4. **Take a Journey** follows the events in the current semester in file order. To tour only selected events in a semester, set `featured` to `true` on those entries.
 5. Keep one record with `"tribute": true` for **One Last Memory**. The tribute tile is available in each semester that has events. Only this tile accepts optional `audio`, `video`, `captions`, and `transcript`. For an approved web clip, provide its actual `videoDurationSeconds` (up to 30 seconds). Keep longer videos and their captions in `public/usb-only/`, which Git ignores, and build the USB edition locally.
 
-At 36 events per semester, seven semesters would have 252 event photos. Only the selected semester's tiles load into the globe, so adding other semesters does not crowd the current view.
+Only the selected semester's tiles load into the globe, so adding other semesters does not crowd the current view.
 
 ## Verify a change
 

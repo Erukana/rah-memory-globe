@@ -9,6 +9,7 @@ import {
   X,
 } from 'lucide-react'
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
+import rahLogo from './assets/rah-logo.png?inline'
 import { GlobeBoundary } from './components/GlobeBoundary'
 import { MemoryGallery } from './components/MemoryGallery'
 import { MemoryPanel } from './components/MemoryPanel'
@@ -128,7 +129,7 @@ function App() {
           aria-label="Reveal a hidden RAH message"
           onClick={() => setSurprise('Once RAH, Always RAH. Some families are built one late night at a time.')}
         >
-          <span className="brand-mark">RAH</span>
+          <img className="brand-mark" src={rahLogo} alt="" width={187} height={124} />
           <span><strong>A World of Memories</strong><small>{config.dateRange}</small></span>
         </button>
         <nav aria-label="Experience controls">

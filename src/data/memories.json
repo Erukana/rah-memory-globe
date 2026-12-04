@@ -5,6 +5,7 @@
     "semester": "Fall 2023",
     "date": "2023-09-07",
     "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2023/fall-2023-0907.jpg",
     "imageAlt": "Event photo placeholder"
   },
   {
@@ -13,6 +14,7 @@
     "semester": "Fall 2023",
     "date": "2023-09-08",
     "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2023/fall-2023-0908.jpg",
     "imageAlt": "Event photo placeholder"
   },
   {
@@ -21,6 +23,7 @@
     "semester": "Fall 2023",
     "date": "2023-09-09",
     "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2023/fall-2023-0909.jpg",
     "imageAlt": "Event photo placeholder"
   },
   {
@@ -29,6 +32,7 @@
     "semester": "Fall 2023",
     "date": "2023-09-14",
     "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2023/fall-2023-0914.jpg",
     "imageAlt": "Event photo placeholder"
   },
   {
@@ -37,6 +41,7 @@
     "semester": "Fall 2023",
     "date": "2023-09-15",
     "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2023/fall-2023-0915.jpg",
     "imageAlt": "Event photo placeholder"
   },
   {
@@ -45,6 +50,7 @@
     "semester": "Fall 2023",
     "date": "2023-09-16",
     "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2023/fall-2023-0916.jpg",
     "imageAlt": "Event photo placeholder"
   },
   {
@@ -53,6 +59,7 @@
     "semester": "Fall 2023",
     "date": "2023-09-21",
     "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2023/fall-2023-0921.jpg",
     "imageAlt": "Event photo placeholder"
   },
   {
@@ -69,6 +76,7 @@
     "semester": "Fall 2023",
     "date": "2023-09-23",
     "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2023/fall-2023-0923.jpg",
     "imageAlt": "Event photo placeholder"
   },
   {
@@ -93,6 +101,7 @@
     "semester": "Fall 2023",
     "date": "2023-09-30",
     "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2023/fall-2023-0930.jpg",
     "imageAlt": "Event photo placeholder"
   },
   {
@@ -101,6 +110,7 @@
     "semester": "Fall 2023",
     "date": "2023-10-05",
     "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2023/fall-2023-1005.jpg",
     "imageAlt": "Event photo placeholder"
   },
   {
@@ -109,6 +119,7 @@
     "semester": "Fall 2023",
     "date": "2023-10-06",
     "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2023/fall-2023-1006.jpg",
     "imageAlt": "Event photo placeholder"
   },
   {
@@ -117,6 +128,16 @@
     "semester": "Fall 2023",
     "date": "2023-10-07",
     "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2023/fall-2023-1007.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "fall-2023-1011-profs-place-trivia-prof-pride",
+    "title": "Profs Place Trivia: Prof Pride",
+    "semester": "Fall 2023",
+    "date": "2023-10-11",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2023/fall-2023-1011-profs-place-trivia-prof-pride.jpg",
     "imageAlt": "Event photo placeholder"
   },
   {
@@ -125,6 +146,7 @@
     "semester": "Fall 2023",
     "date": "2023-10-12",
     "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2023/fall-2023-1012.jpg",
     "imageAlt": "Event photo placeholder"
   },
   {
@@ -133,6 +155,7 @@
     "semester": "Fall 2023",
     "date": "2023-10-13",
     "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2023/fall-2023-1013.jpg",
     "imageAlt": "Event photo placeholder"
   },
   {
@@ -141,6 +164,7 @@
     "semester": "Fall 2023",
     "date": "2023-10-14",
     "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2023/fall-2023-1014.jpg",
     "imageAlt": "Event photo placeholder"
   },
   {
@@ -157,6 +181,7 @@
     "semester": "Fall 2023",
     "date": "2023-10-20",
     "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2023/fall-2023-1020.jpg",
     "imageAlt": "Event photo placeholder"
   },
   {
@@ -173,6 +198,16 @@
     "semester": "Fall 2023",
     "date": "2023-10-26",
     "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2023/fall-2023-1026.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "fall-2023-1027-haunted-student-center",
+    "title": "Haunted Student Center",
+    "semester": "Fall 2023",
+    "date": "2023-10-27",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2023/fall-2023-1027-haunted-student-center.jpg",
     "imageAlt": "Event photo placeholder"
   },
   {
@@ -181,6 +216,7 @@
     "semester": "Fall 2023",
     "date": "2023-10-27",
     "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2023/fall-2023-1027.jpg",
     "imageAlt": "Event photo placeholder"
   },
   {
@@ -189,6 +225,7 @@
     "semester": "Fall 2023",
     "date": "2023-10-28",
     "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2023/fall-2023-1028.jpg",
     "imageAlt": "Event photo placeholder"
   },
   {
@@ -221,6 +258,7 @@
     "semester": "Fall 2023",
     "date": "2023-11-09",
     "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2023/fall-2023-1109.jpg",
     "imageAlt": "Event photo placeholder"
   },
   {
@@ -237,6 +275,7 @@
     "semester": "Fall 2023",
     "date": "2023-11-11",
     "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2023/fall-2023-1111.jpg",
     "imageAlt": "Event photo placeholder"
   },
   {
@@ -261,6 +300,16 @@
     "semester": "Fall 2023",
     "date": "2023-11-18",
     "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2023/fall-2023-1118.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "fall-2023-1129-profs-place-trivia-superheroes",
+    "title": "Profs Place Trivia: Superheroes & Villains",
+    "semester": "Fall 2023",
+    "date": "2023-11-29",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2023/fall-2023-1129-profs-place-trivia-superheroes.jpg",
     "imageAlt": "Event photo placeholder"
   },
   {
@@ -269,6 +318,7 @@
     "semester": "Fall 2023",
     "date": "2023-11-30",
     "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2023/fall-2023-1130.jpg",
     "imageAlt": "Event photo placeholder"
   },
   {
@@ -285,6 +335,204 @@
     "semester": "Fall 2023",
     "date": "2023-12-02",
     "image": "placeholders/photo-pending.svg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "fall-2023-1207-art-after-hours",
+    "title": "RAH: Art After Hours",
+    "semester": "Fall 2023",
+    "date": "2023-12-07",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2023/fall-2023-1207-art-after-hours.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "fall-2023-1212-cram-jam",
+    "title": "Cram Jam",
+    "semester": "Fall 2023",
+    "date": "2023-12-12",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/fall-2023/fall-2023-1212-cram-jam.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "spring-20240118",
+    "title": "RAH Welcome Back Weekend: Board Game Night",
+    "semester": "Spring 2024",
+    "date": "2024-01-18",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/spring-2024/spring-20240118.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "spring-20240119",
+    "title": "RAH Welcome Back Weekend: RAH x Trivia",
+    "semester": "Spring 2024",
+    "date": "2024-01-19",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/spring-2024/spring-20240119.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "spring-20240120",
+    "title": "RAH Welcome Back Weekend: Milkshakes & Mini Golf",
+    "semester": "Spring 2024",
+    "date": "2024-01-20",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/spring-2024/spring-20240120.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "spring-20240124",
+    "title": "Profs Place Trivia: Video Games",
+    "semester": "Spring 2024",
+    "date": "2024-01-24",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/spring-2024/spring-20240124.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "spring-20240125",
+    "title": "RAH: Winter $1,000 Bingo",
+    "semester": "Spring 2024",
+    "date": "2024-01-25",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/spring-2024/spring-20240125.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "spring-20240201",
+    "title": "RAH Black History Month: Black Hair Don't Care",
+    "semester": "Spring 2024",
+    "date": "2024-02-01",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/spring-2024/spring-20240201.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "spring-20240208",
+    "title": "RAH: $10,000 Bingo",
+    "semester": "Spring 2024",
+    "date": "2024-02-08",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/spring-2024/spring-20240208.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "spring-20240209",
+    "title": "RAH: Lunar New Year",
+    "semester": "Spring 2024",
+    "date": "2024-02-09",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/spring-2024/spring-20240209.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "spring-20240214",
+    "title": "Profs Place Trivia: Music",
+    "semester": "Spring 2024",
+    "date": "2024-02-14",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/spring-2024/spring-20240214.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "spring-20240215",
+    "title": "RAH Black History Month: Speakeasy Night",
+    "semester": "Spring 2024",
+    "date": "2024-02-15",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/spring-2024/spring-20240215.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "spring-20240217",
+    "title": "Be RAH's Valentine",
+    "semester": "Spring 2024",
+    "date": "2024-02-17",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/spring-2024/spring-20240217.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "spring-20240222",
+    "title": "RAH: Black History Month: Wild 'N Out",
+    "semester": "Spring 2024",
+    "date": "2024-02-22",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/spring-2024/spring-20240222.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "spring-20240229",
+    "title": "RAH: BHM - In Living Color: A Vibrant Celebration",
+    "semester": "Spring 2024",
+    "date": "2024-02-29",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/spring-2024/spring-20240229.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "spring-20240301",
+    "title": "RAH: Night of Sex",
+    "semester": "Spring 2024",
+    "date": "2024-03-01",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/spring-2024/spring-20240301.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "spring-20240320",
+    "title": "Profs Place Trivia: Anime",
+    "semester": "Spring 2024",
+    "date": "2024-03-20",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/spring-2024/spring-20240320.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "spring-20240323",
+    "title": "RAH: Craft-a-Palooza",
+    "semester": "Spring 2024",
+    "date": "2024-03-23",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/spring-2024/spring-20240323.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "spring-20240328",
+    "title": "RAHcade",
+    "semester": "Spring 2024",
+    "date": "2024-03-28",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/spring-2024/spring-20240328.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "spring-20240411",
+    "title": "wRAHstlemania",
+    "semester": "Spring 2024",
+    "date": "2024-04-11",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/spring-2024/spring-20240411.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "spring-20240419",
+    "title": "Hollybash 2024",
+    "semester": "Spring 2024",
+    "date": "2024-04-19",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/spring-2024/spring-20240419.jpg",
+    "imageAlt": "Event photo placeholder"
+  },
+  {
+    "id": "spring-20240426",
+    "title": "Cram Jam",
+    "semester": "Spring 2024",
+    "date": "2024-04-26",
+    "image": "placeholders/photo-pending.svg",
+    "localImage": "usb-only/photos/spring-2024/spring-20240426.jpg",
     "imageAlt": "Event photo placeholder"
   },
   {
